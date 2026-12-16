@@ -1,10 +1,10 @@
 ---
 role: Member
 org: SDSU AI Club
-when: Nov 2024 — Present
+when: Nov 2024 – Present
 location: San Diego, CA
 order: 3
 bullets:
-  - "Weekly meetings on applied AI/ML techniques and their use in modern software systems."
-  - "Workshops and club-driven projects."
+  - "Attend weekly meetings on applied AI/ML techniques and how they're used in modern software systems."
+  - "Take part in workshops and club-driven projects."
 ---

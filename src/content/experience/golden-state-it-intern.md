@@ -1,10 +1,12 @@
 ---
 role: IT Intern
 org: Golden State Medical Supply
-when: Jun 2026 — Aug 2026
+when: Jun – Aug 2026
 location: Camarillo, CA
 order: 2
 bullets:
-  - "Resolved 15+ hardware, software and network support tickets monthly via the IT helpdesk, prioritizing by urgency and escalating complex cases."
-  - "Built and tested 2 automation scripts for employee onboarding, now in use, reducing manual setup steps for the IT team."
+  - "Resolved 15+ hardware, software, and network support tickets per month through the IT helpdesk."
+  - "Prioritized tickets by urgency and escalated complex cases to IT staff."
+  - "Built and tested 2 automation scripts for employee onboarding, reducing manual setup steps for the IT team."
+  - "Both scripts were adopted by the IT team and are now in use."
 ---
