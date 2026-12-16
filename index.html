@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dominic Vicente — Portfolio</title>
+  <!-- TODO(content): write a one-sentence description for search/social previews -->
+  <meta name="description" content="Dominic Vicente — portfolio, resume, projects and experience.">
+  <meta name="theme-color" content="#fafaf8">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+
+  <!-- Opt into motion before first paint; js/main.js removes it if the libraries fail to load. -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#resume">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- ───────────── NAV ───────────── -->
+  <header class="nav">
+    <a class="nav__logo" href="#top" aria-label="Back to top">DV</a>
+    <nav aria-label="Sections">
+      <ul class="nav__links">
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact" class="nav__cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ───────────── 00 · WELCOME ───────────── -->
+    <section id="top" class="hero">
+      <p class="eyebrow hero-in">Hi, I'm Dominic</p>
+      <!-- TODO(content): your one-line positioning statement — what you do, for whom -->
+      <h1 class="hero__title">
+        I build <em>thoughtful</em> software<br>
+        &amp; ship it properly.
+      </h1>
+      <p class="hero__sub hero-in">
+        <!-- TODO(content): role · current company/school · location -->
+        Software Engineer · Based in [City]
+      </p>
+      <div class="hero__actions hero-in">
+        <a class="btn btn--primary" href="#projects">See my work</a>
+        <a class="btn" href="assets/resume.pdf" download>Download resume</a>
+      </div>
+      <a class="hero__scroll hero-in" href="#resume" aria-label="Scroll to resume">
+        <span>Scroll</span><i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- ───────────── 01 · RESUME ───────────── -->
+    <section id="resume" class="section">
+      <header class="section__head">
+        <span class="section__index">01</span>
+        <h2>Resume, at a glance.</h2>
+      </header>
+
+      <div class="resume">
+        <div class="resume__summary reveal">
+          <!-- TODO(content): 2–3 sentence professional summary -->
+          <p class="lead">A short professional summary goes here — who you are, what you're best at, and what you're looking for next.</p>
+          <a class="btn btn--primary" href="assets/resume.pdf" download>Download PDF</a>
+        </div>
+
+        <div class="resume__block reveal">
+          <h3>Skills</h3>
+          <!-- TODO(content): your real stack -->
+          <ul class="chips">
+            <li>TypeScript</li><li>React</li><li>Node.js</li><li>Python</li>
+            <li>SQL</li><li>AWS</li><li>Git</li><li>Figma</li>
+          </ul>
+        </div>
+
+        <div class="resume__block reveal">
+          <h3>Education</h3>
+          <dl class="kv">
+            <dt>[Degree], [School]</dt><dd>[Year]</dd>
+          </dl>
+        </div>
+
+        <div class="resume__block reveal">
+          <h3>Certifications</h3>
+          <dl class="kv">
+            <dt>[Certification]</dt><dd>[Year]</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── 02 · PROJECTS ───────────── -->
+    <section id="projects" class="section">
+      <header class="section__head">
+        <span class="section__index">02</span>
+        <h2>Selected projects.</h2>
+      </header>
+
+      <!-- Duplicate a .project card per project. First one is featured (spans wide). -->
+      <div class="projects">
+        <article class="project project--featured reveal">
+          <div class="project__media" aria-hidden="true">
+            <!-- TODO(asset): screenshot or a CSS "mock UI" of the product -->
+            <div class="mock"><span></span><span></span><span></span></div>
+          </div>
+          <div class="project__body">
+            <p class="project__meta">2026 · Side project</p>
+            <h3>Project One</h3>
+            <p>What it is, the problem it solves, and one measurable result.</p>
+            <ul class="chips chips--sm"><li>React</li><li>Postgres</li></ul>
+            <div class="project__links">
+              <a class="btn btn--primary" href="#" target="_blank" rel="noopener">Live ↗</a>
+              <a class="btn" href="#" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__media" aria-hidden="true"><div class="mock"><span></span><span></span></div></div>
+          <div class="project__body">
+            <p class="project__meta">2025 · Team project</p>
+            <h3>Project Two</h3>
+            <p>Short description and outcome.</p>
+            <div class="project__links"><a class="btn" href="#" target="_blank" rel="noopener">GitHub</a></div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__media" aria-hidden="true"><div class="mock"><span></span><span></span></div></div>
+          <div class="project__body">
+            <p class="project__meta">2025 · Freelance</p>
+            <h3>Project Three</h3>
+            <p>Short description and outcome.</p>
+            <div class="project__links"><a class="btn" href="#" target="_blank" rel="noopener">Case study</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────────── 03 · EXPERIENCE ───────────── -->
+    <section id="experience" class="section">
+      <header class="section__head">
+        <span class="section__index">03</span>
+        <h2>Where I've worked.</h2>
+      </header>
+
+      <!-- Most recent first. Duplicate <li class="job"> per role. -->
+      <ol class="timeline">
+        <li class="job reveal">
+          <div class="job__when">2024 — Present</div>
+          <div class="job__what">
+            <h3>[Role] <span>· [Company]</span></h3>
+            <ul>
+              <li>Impact bullet: verb + what + measurable result.</li>
+              <li>Impact bullet: verb + what + measurable result.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job reveal">
+          <div class="job__when">2022 — 2024</div>
+          <div class="job__what">
+            <h3>[Role] <span>· [Company]</span></h3>
+            <ul>
+              <li>Impact bullet.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ───────────── 04 · CONTACT ───────────── -->
+    <section id="contact" class="section contact">
+      <header class="section__head">
+        <span class="section__index">04</span>
+        <h2>Let's build something.</h2>
+      </header>
+      <p class="lead reveal">Open to [full-time roles / freelance / collaborations]. The fastest way to reach me is email.</p>
+
+      <!-- TODO(content): your real email -->
+      <div class="contact__email reveal">
+        <a href="mailto:you@example.com">you@example.com</a>
+        <button class="btn btn--sm" type="button" data-copy="you@example.com">Copy</button>
+      </div>
+
+      <ul class="contact__links reveal">
+        <li><a href="https://www.linkedin.com/in/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="assets/resume.pdf" download>Resume (PDF) ↓</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="#top">Back to top ↑</a>
+    <span>© <span data-year>2026</span> Dominic Vicente</span>
+  </footer>
+</body>
+</html>
