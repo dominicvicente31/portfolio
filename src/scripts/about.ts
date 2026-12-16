@@ -25,9 +25,11 @@ if (trigger && panel) {
     panel.scrollTop = 0;
     trigger.setAttribute('aria-expanded', 'true');
     lockScroll();
-    if (!animate()) return;
+    // Solid green flood first; the gradient fades in once the screen is covered.
+    const settle = () => panel.classList.add('is-settled');
+    if (!animate()) return settle();
     const { from, to } = circle();
-    gsap.fromTo(panel, { clipPath: from }, { clipPath: to, duration: 0.9, ease: 'expo.inOut', clearProps: 'clipPath' });
+    gsap.fromTo(panel, { clipPath: from }, { clipPath: to, duration: 0.9, ease: 'expo.inOut', clearProps: 'clipPath', onComplete: settle });
     gsap.fromTo(
       items,
       { y: 32, opacity: 0 },
@@ -58,6 +60,7 @@ if (trigger && panel) {
   });
   panel.addEventListener('close', () => {
     closing = false;
+    panel.classList.remove('is-settled');
     gsap.set([panel, ...items], { clearProps: 'clipPath,opacity,transform' });
     trigger.setAttribute('aria-expanded', 'false');
     unlockScroll();

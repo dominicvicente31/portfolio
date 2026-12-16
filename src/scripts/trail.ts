@@ -150,6 +150,12 @@ if (canvas && !reducedMotion) {
     { passive: true },
   );
 
+  // Splashes from other scripts (the frog): detail = { x, y, reach } in viewport coords.
+  addEventListener('water:splash', (e) => {
+    const { x, y, reach } = (e as CustomEvent<{ x: number; y: number; reach: number }>).detail;
+    ripple(x, y, reach, 0.9, 2, 14, 3200);
+  });
+
   // Ambient: every 0.8–1.4s a small, faint ripple forms somewhere on screen, like
   // drops on a still pond. Skipped while the tab is hidden.
   const ambient = () => {

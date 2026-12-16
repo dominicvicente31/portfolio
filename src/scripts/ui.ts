@@ -24,12 +24,38 @@ onScroll();
 const links = new Map(
   [...document.querySelectorAll<HTMLAnchorElement>('.nav__links a, .nav__cta')].map((a) => [a.hash.slice(1), a]),
 );
+// Sliding pill in the section bar: follows the hovered link, otherwise rests on the
+// active section (hidden when the active section isn't in the bar, e.g. Contact).
+const barLinks = [...document.querySelectorAll<HTMLAnchorElement>('.nav__links a')];
+const hl = document.querySelector<HTMLElement>('.nav__hl')!;
+let hovered: HTMLAnchorElement | null = null;
+const placeHL = (a: HTMLAnchorElement | null | undefined) => {
+  barLinks.forEach((l) => l.classList.toggle('is-lit', l === a));
+  if (!a) return void (hl.style.opacity = '0');
+  hl.style.opacity = '1';
+  hl.style.transform = `translateX(${a.offsetLeft}px)`;
+  hl.style.width = `${a.offsetWidth}px`;
+};
+const restHL = () => placeHL(hovered ?? barLinks.find((l) => l.classList.contains('is-active')));
+barLinks.forEach((a) =>
+  a.addEventListener('pointerenter', () => {
+    hovered = a;
+    placeHL(a);
+  }),
+);
+document.querySelector('.nav__links')!.addEventListener('pointerleave', () => {
+  hovered = null;
+  restHL();
+});
+addEventListener('resize', restHL);
+
 const spy = new IntersectionObserver(
   (entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       links.forEach((a) => a.classList.remove('is-active'));
       links.get(entry.target.id)?.classList.add('is-active');
+      restHL();
     }
   },
   { rootMargin: '-45% 0px -50% 0px' },

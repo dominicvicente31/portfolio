@@ -9,6 +9,7 @@ const cta = nav.find((item) => item.cta)!;
 <header class="nav">
   <nav class="nav__center" aria-label="Sections">
     <ul class="nav__links" id="nav-links">
+      <li class="nav__hl" aria-hidden="true"></li>
       {
         sections.map((item, i) => (
           <li style={`--i:${i}`}>
