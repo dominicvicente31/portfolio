@@ -10,6 +10,12 @@
   --accent: #228b22;        /* ForestGreen */
   --accent-ink: #ffffff;
 
+  /* Pill controls (buttons, nav, toggles): outline, hard shadow, primary fill */
+  --pill-border: #141414;
+  --pill-shadow: #141414;
+  --btn-fill: #166016;      /* dark ForestGreen; white label text ≈ 7:1 */
+  --btn-fill-ink: #ffffff;
+
   /* Type */
   --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
   --font-body: "Inter Variable", system-ui, sans-serif;
@@ -48,5 +54,9 @@
     --line: #2a2a2d;
     --accent: #3cb43c;      /* lighter ForestGreen for contrast on dark */
     --accent-ink: #0f0f10;
+    --pill-border: #f2f2ef;
+    --pill-shadow: #f2f2ef;
+    --btn-fill: #319a31;
+    --btn-fill-ink: #0f0f10;
   }
 }

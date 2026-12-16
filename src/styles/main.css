@@ -23,18 +23,28 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .skip-link:focus { left: var(--gutter); top: 12px; z-index: 100; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: 8px; }
 
 /* ───────── Buttons & chips ───────── */
+/* Every clickable shares the nav bar's look: 2px outline + hard offset shadow.
+   Hover lifts it; pressing pushes it down onto its shadow. */
+.btn, .nav__cta, .nav__about, .nav__toggle, .about__close, .subject__options span {
+  border: 2px solid var(--pill-border); box-shadow: 0 4px 0 var(--pill-shadow);
+  background: var(--surface-2); color: var(--ink);
+  transition: transform 160ms var(--ease), box-shadow 160ms var(--ease), background 200ms, color 200ms;
+}
+:is(.btn, .nav__cta, .nav__about, .nav__toggle, .about__close):hover,
+.subject__options label:hover span { transform: translateY(-2px); box-shadow: 0 6px 0 var(--pill-shadow); }
+:is(.btn, .nav__cta, .nav__about, .nav__toggle, .about__close):active,
+.subject__options label:active span { transform: translateY(4px); box-shadow: 0 0 0 var(--pill-shadow); }
+.btn--primary, .nav__cta, .subject__options input:checked + span { background: var(--btn-fill); color: var(--btn-fill-ink); }
+
 .btn {
   display: inline-flex; align-items: center; gap: .4em;
-  padding: .75em 1.25em; border-radius: 999px;
-  border: 1px solid var(--line); background: var(--surface-2);
-  font: 500 .9375rem/1 var(--font-body); text-decoration: none; color: var(--ink);
+  padding: .7em 1.25em; border-radius: 999px;
+  font: 600 .875rem/1 var(--font-body); letter-spacing: -0.005em; text-decoration: none;
   cursor: pointer;
-  transition: transform 250ms var(--spring), background 200ms, border-color 200ms;
 }
-.btn:hover { transform: translateY(-2px); border-color: var(--ink); }
-.btn:active { transform: scale(.97); }
-.btn--primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.btn--sm { padding: .5em .9em; font-size: var(--fs-small); }
+.btn--sm { padding: .5em .9em; font-size: var(--fs-small); box-shadow: 0 3px 0 var(--pill-shadow); }
+.btn--sm:hover { box-shadow: 0 5px 0 var(--pill-shadow); }
+.btn--sm:active { transform: translateY(3px); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips li { padding: 6px 12px; border-radius: 999px; background: var(--surface); font: 500 var(--fs-small)/1.2 var(--font-mono); }
@@ -45,6 +55,29 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .ticks li { position: relative; padding-left: 18px; }
 .ticks li::before { content: ""; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 1px; background: var(--accent); }
 
+/* ───────── Cursor trail (scripts/trail.ts) ───────── */
+/* Fixed behind all content (negative z-index paints above the body background
+   but below every in-flow element), so it never covers text or controls. */
+.trail { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+
+/* ───────── Frog (scripts/frog.ts) ───────── */
+/* Positioned in page coordinates via transform; above content, below the nav. */
+.frog {
+  position: absolute; top: 0; left: 0; z-index: 40; width: 48px; height: 42px;
+  opacity: 0; pointer-events: none; cursor: pointer; will-change: transform;
+}
+.frog.is-out { pointer-events: auto; }
+.frog__svg {
+  display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 100%;
+  filter: drop-shadow(0 3px 2px rgb(0 0 0 / .18));
+}
+.frog__pupils, .frog__throat { transform-box: fill-box; }
+.frog__ribbit {
+  position: absolute; left: 50%; bottom: 100%; translate: -50% 0; margin-bottom: 2px;
+  padding: 4px 7px; border-radius: 8px; background: var(--ink); color: var(--bg);
+  font: 600 .7rem/1 var(--font-mono); white-space: nowrap; opacity: 0; pointer-events: none;
+}
+
 /* ───────── Scroll progress ───────── */
 .progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; }
 .progress span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(var(--p, 0)); }
@@ -52,7 +85,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ───────── Nav ───────── */
 .nav {
   position: sticky; top: 0; z-index: 50;
-  display: flex; align-items: center; justify-content: space-between;
+  /* Section links centered on the page; Contact + About pinned right. */
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
   padding: 14px var(--gutter);
   background: color-mix(in srgb, var(--bg) 80%, transparent);
   backdrop-filter: blur(12px);
@@ -60,9 +94,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   transition: border-color 300ms;
 }
 .nav.is-scrolled { border-color: var(--line); }
-.nav__logo { font: 800 1.25rem/1 var(--font-display); text-decoration: none; }
-.nav nav { margin-left: auto; }
-.nav { gap: 12px; }
+.nav__center { grid-column: 2; }
+.nav__right { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 8px; }
+.nav__cta {
+  display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 999px;
+  font: 600 .875rem/1 var(--font-body); text-decoration: none;
+}
 
 /* Avatar (photo or initials) */
 .avatar {
@@ -76,32 +113,66 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* "About me" trigger in the nav */
 .nav__about {
-  display: inline-flex; align-items: center; gap: 10px; padding: 3px 14px 3px 3px;
-  border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: var(--ink);
-  font: 500 .9rem/1 var(--font-body); cursor: pointer;
-  transition: border-color 200ms, transform 250ms var(--spring);
+  display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 4px 16px 4px 4px;
+  border-radius: 999px; font: 600 .875rem/1 var(--font-body); cursor: pointer;
 }
-.nav__about:hover { border-color: var(--ink); transform: translateY(-1px); }
 .nav__about .avatar { position: relative; }
 .nav__about .avatar::after { /* "available" dot */
   content: ""; position: absolute; right: 0; bottom: 0; width: 9px; height: 9px; border-radius: 50%;
   background: #3cd03c; box-shadow: 0 0 0 2px var(--surface-2);
 }
 
-/* Full-screen "About me" panel */
+/* Full-screen "About me" panel: floods the screen in forest green.
+   Tokens are redefined locally so every component inside picks up the green palette
+   (same in light and dark mode). */
 .about {
+  --forest: #186418;             /* the deep green of the background ripples (trail.ts) */
+  --forest-deep: #0a2a0c;
+  --bg: #113f13;                 /* solid fallback behind the gradient */
+  --ink: #f6f3e8;                /* warm cream */
+  --muted: #e2eedb;              /* pale sage, ≥ 4.5:1 on the body green */
+  --line: rgb(246 243 232 / .2);
+  --surface: rgb(255 255 255 / .08);
+  --surface-2: rgb(255 255 255 / .1);
+  --accent: #b8f09a;             /* soft mint highlight */
+  --accent-ink: var(--forest-deep);
+  --pill-border: #f6f3e8;        /* cream outline… */
+  --pill-shadow: #06200a;        /* …with a deep-green hard shadow */
+  --btn-fill: #f6f3e8;
+  --btn-fill-ink: #0a2a0c;
+
   position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none;
   margin: 0; padding: 0; border: 0; overflow-y: auto; overscroll-behavior: contain;
-  background: var(--bg); color: var(--ink);
+  color: var(--ink); color-scheme: dark;
+  background: var(--forest); /* the flood is solid green… */
 }
+/* …then the gradient fades in once the flood has filled the screen (.is-settled, set by about.ts) */
+.about::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none;
+  background:
+    var(--grain),
+    radial-gradient(90% 70% at 92% 0%, var(--forest) 0%, transparent 60%),
+    linear-gradient(165deg, #154f17 0%, var(--bg) 40%, var(--forest-deep) 100%);
+  background-blend-mode: soft-light, normal, normal;
+  background-color: var(--bg);
+  opacity: 0; transition: opacity 1200ms var(--ease);
+}
+.about.is-settled::before { opacity: 1; }
+.about__inner { position: relative; z-index: 1; }
 .about::backdrop { background: transparent; }
+.about ::selection { background: var(--accent); color: var(--forest-deep); }
+.about :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.about .eyebrow { color: var(--accent); }
+.about .btn { background: transparent; }
+.about .btn:hover { background: var(--surface); }
+.about .btn--primary, .about .btn--primary:hover { background: var(--btn-fill); }
+.about .avatar { background: var(--ink); color: var(--forest); box-shadow: 0 24px 48px -24px rgb(0 0 0 / .45); }
 .about__close {
-  position: fixed; top: 14px; right: var(--gutter); z-index: 1;
-  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
-  background: var(--surface-2); color: var(--ink); font-size: 1.1rem; cursor: pointer;
-  transition: transform 300ms var(--spring), border-color 200ms;
+  position: fixed; top: 14px; right: var(--gutter); z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%; font-size: 1.1rem; font-weight: 700; cursor: pointer;
+  background: var(--forest-deep);
 }
-.about__close:hover { transform: rotate(90deg); border-color: var(--ink); }
+.about__close:hover { transform: translateY(-2px) rotate(90deg); }
 .about__inner {
   max-width: var(--max); margin-inline: auto; padding: clamp(80px, 12vh, 140px) var(--gutter) 80px;
   display: grid; grid-template-columns: minmax(240px, 340px) 1fr; gap: clamp(32px, 6vw, 96px); align-items: start;
@@ -126,16 +197,36 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   transition: color 200ms, background 200ms;
 }
 .nav__links a:hover, .nav__links a.is-active { color: var(--ink); background: var(--surface); }
-.nav__links .nav__cta { background: var(--ink); color: var(--bg); }
-.nav__links .nav__cta:hover, .nav__links .nav__cta.is-active { background: var(--accent); color: var(--accent-ink); }
 .nav__toggle { display: none; }
+.nav__hl { display: none; }
+
+/* Desktop: the section links sit in one outlined bar; a pill slides along it to the
+   hovered link, or rests on the section in view (positioned by scripts/ui.ts). */
+@media (min-width: 601px) {
+  .nav__links {
+    position: relative; height: 48px; align-items: center; gap: 0; padding: 0 4px;
+    border-radius: 999px; background: var(--surface-2);
+    border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink);
+  }
+  .nav__links a, .nav__links a:hover, .nav__links a.is-active {
+    position: relative; z-index: 1; height: 36px; display: flex; align-items: center; padding: 0 16px;
+    background: none; color: var(--ink); font: 600 .875rem/1 var(--font-body); letter-spacing: -0.005em;
+    transition: color 300ms;
+  }
+  .nav__links a.is-lit { color: var(--bg); }
+  .nav__hl {
+    display: block; position: absolute; top: 4px; left: 0; height: 36px; width: 0;
+    border-radius: 999px; background: var(--ink); opacity: 0; pointer-events: none;
+    transition: transform 500ms var(--spring), width 500ms var(--spring), opacity 250ms;
+  }
+}
 
 /* Mobile menu: the link list becomes a panel that wipes down under the bar.
    (Absolute, not fixed: the nav's backdrop-filter would trap a fixed child.) */
 @media (max-width: 600px) {
   .nav__toggle {
     display: grid; place-content: center; gap: 6px; width: 44px; height: 44px;
-    border: 0; border-radius: 999px; background: var(--surface); cursor: pointer;
+    border-radius: 999px; cursor: pointer;
   }
   .nav__toggle span { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform 350ms var(--ease); }
   .nav.is-open .nav__toggle span:first-child { transform: translateY(4px) rotate(45deg); }
@@ -156,10 +247,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     font: 700 2.25rem/1.1 var(--font-display); letter-spacing: -0.02em; color: var(--ink);
   }
   .nav__links a.is-active { color: var(--accent); }
-  .nav__links .nav__cta, .nav__links .nav__cta:hover, .nav__links .nav__cta.is-active {
-    margin-top: 16px; padding: 14px 24px; border-radius: 999px; font-size: 1.25rem;
-    background: var(--accent); color: var(--accent-ink);
-  }
+  .nav { grid-template-columns: 1fr auto; }
+  .nav__center { grid-column: 1; }
+  .nav__right { grid-column: 2; }
 }
 
 /* ───────── Layout ───────── */
@@ -218,6 +308,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .resume { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
 .resume__col { display: flex; flex-direction: column; gap: 24px; }
 .resume__summary { display: flex; flex-direction: column; gap: 20px; }
+
+/* Education card: school logo grows a little when the card is hovered */
+.edu__row { display: flex; align-items: center; gap: 18px; }
+.edu__row .kv { flex: 1; }
+.edu__logo {
+  flex: none; width: 88px; height: auto;
+  transition: transform 450ms var(--spring), filter 450ms var(--ease);
+}
+.edu:hover .edu__logo { transform: scale(1.12) rotate(-2deg); filter: drop-shadow(0 8px 14px rgb(196 18 48 / .25)); }
 
 .skillset + .skillset { margin-top: 16px; }
 .skillset h4 { margin: 0 0 8px; font: 500 .75rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
@@ -347,15 +446,13 @@ html.is-locked, html:has(.lightbox[open]) { overflow: hidden; }
 .contact__grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: start; }
 .contact__info { display: flex; flex-direction: column; gap: 32px; }
 .contact__email a {
-  font: 700 clamp(1.5rem, 2.6vw, 2.25rem)/1.1 var(--font-display); letter-spacing: -0.02em;
+  font: 700 clamp(1.25rem, 2.1vw, 2rem)/1.1 var(--font-display); letter-spacing: -0.02em;
   text-decoration: none; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 3px no-repeat;
   transition: background-size 400ms var(--ease);
   overflow-wrap: anywhere;
 }
 .contact__email a:hover { background-size: 100% 3px; }
-.contact__links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-.contact__links a { color: var(--muted); text-decoration: none; }
-.contact__links a:hover { color: var(--ink); }
+.contact__links { display: flex; flex-wrap: wrap; gap: 12px 10px; }
 
 /* Mail form */
 .mail {
@@ -381,14 +478,8 @@ html.is-locked, html:has(.lightbox[open]) { overflow: hidden; }
 /* Subject: radio buttons styled as a segmented pill list */
 .subject__options { display: flex; flex-wrap: wrap; gap: 8px; }
 .subject__options label { position: relative; }
-.subject__options input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.subject__options span {
-  display: block; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line);
-  background: var(--surface-2); font: 500 .9rem/1 var(--font-body); color: var(--muted);
-  transition: background 200ms, color 200ms, border-color 200ms;
-}
-.subject__options label:hover span { border-color: var(--ink); color: var(--ink); }
-.subject__options input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.subject__options input { position: absolute; z-index: 1; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.subject__options span { display: block; padding: 9px 16px; border-radius: 999px; font: 600 .875rem/1 var(--font-body); }
 .subject__options input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .mail__honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
@@ -396,15 +487,14 @@ html.is-locked, html:has(.lightbox[open]) { overflow: hidden; }
 .mail__status { flex: 1; min-width: 200px; font-size: .9rem; color: var(--muted); }
 .mail__status.is-ok { color: var(--accent); }
 .mail__status.is-error { color: #d93636; }
-.mail__send[disabled] { opacity: .6; cursor: progress; transform: none; }
+.mail__send[disabled] { opacity: .6; cursor: progress; transform: none; box-shadow: 0 4px 0 var(--pill-shadow); }
 
 /* ───────── Footer ───────── */
 .footer {
   display: flex; justify-content: space-between; gap: 16px;
   padding-block: 32px; border-top: 1px solid var(--line);
-  font-size: var(--fs-small); color: var(--muted);
+  align-items: center; font-size: var(--fs-small); color: var(--muted);
 }
-.footer a { text-decoration: none; }
 
 /* ───────── Motion (only while GSAP + Lenis are running) ───────── */
 html.lenis { scroll-behavior: auto; } /* Lenis does the smoothing */

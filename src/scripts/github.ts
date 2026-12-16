@@ -14,8 +14,17 @@ document.querySelectorAll<HTMLElement>('[data-gh-user]').forEach(async (box) => 
   try {
     const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${user}?y=last`);
     if (!res.ok) throw new Error(String(res.status));
-    const { contributions } = (await res.json()) as { contributions: Day[] };
-    if (!contributions?.length) throw new Error('empty');
+    const raw = (await res.json()) as { contributions: Day[] };
+    if (!raw.contributions?.length) throw new Error('empty');
+    // Third-party data goes into HTML below, so keep only well-formed values.
+    const contributions = raw.contributions
+      .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(String(d.date)))
+      .map((d) => ({
+        date: String(d.date),
+        count: Math.max(0, Math.floor(Number(d.count)) || 0),
+        level: Math.min(4, Math.max(0, Math.floor(Number(d.level)) || 0)),
+      }));
+    if (!contributions.length) throw new Error('empty');
 
     const sum = contributions.reduce((n, d) => n + d.count, 0);
     const active = contributions.filter((d) => d.count > 0).length;

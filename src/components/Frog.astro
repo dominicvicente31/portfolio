@@ -1,0 +1,39 @@
+---
+// A little frog that leaps out of the background "water" and hops between cards
+// (scripts/frog.ts). Purely decorative, so it's hidden from assistive tech.
+---
+
+<div class="frog" aria-hidden="true">
+  <svg class="frog__svg" viewBox="0 0 64 56">
+    <!-- back legs -->
+    <ellipse cx="11" cy="45" rx="9" ry="7" fill="#2a9a2a" stroke="#155c19" stroke-width="2" />
+    <ellipse cx="53" cy="45" rx="9" ry="7" fill="#2a9a2a" stroke="#155c19" stroke-width="2" />
+    <!-- body -->
+    <ellipse cx="32" cy="36" rx="22" ry="17" fill="#3cb43c" stroke="#155c19" stroke-width="2" />
+    <ellipse cx="32" cy="42" rx="13" ry="9.5" fill="#c9f2a8" />
+    <ellipse class="frog__throat" cx="32" cy="38" rx="7" ry="4" fill="#dff8c8" opacity="0" />
+    <!-- eyes -->
+    <circle cx="20" cy="19" r="9" fill="#3cb43c" stroke="#155c19" stroke-width="2" />
+    <circle cx="44" cy="19" r="9" fill="#3cb43c" stroke="#155c19" stroke-width="2" />
+    <circle cx="20" cy="18.5" r="5.8" fill="#fff" />
+    <circle cx="44" cy="18.5" r="5.8" fill="#fff" />
+    <g class="frog__pupils">
+      <circle cx="21" cy="19" r="3" fill="#14181a" />
+      <circle cx="45" cy="19" r="3" fill="#14181a" />
+      <circle cx="22" cy="17.8" r="1" fill="#fff" />
+      <circle cx="46" cy="17.8" r="1" fill="#fff" />
+    </g>
+    <!-- face -->
+    <circle cx="15" cy="33" r="3" fill="#ff8fa3" opacity=".45" />
+    <circle cx="49" cy="33" r="3" fill="#ff8fa3" opacity=".45" />
+    <path d="M24 32 Q32 38 40 32" fill="none" stroke="#155c19" stroke-width="2" stroke-linecap="round" />
+    <!-- front feet -->
+    <ellipse cx="21" cy="52" rx="6" ry="3" fill="#2a9a2a" stroke="#155c19" stroke-width="1.5" />
+    <ellipse cx="43" cy="52" rx="6" ry="3" fill="#2a9a2a" stroke="#155c19" stroke-width="1.5" />
+  </svg>
+  <span class="frog__ribbit">ribbit!</span>
+</div>
+
+<script>
+  import '../scripts/frog';
+</script>

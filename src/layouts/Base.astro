@@ -8,6 +8,7 @@ import '../styles/main.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import AboutPanel from '../components/AboutPanel.astro';
+import Frog from '../components/Frog.astro';
 import { site } from '../data/site';
 
 interface Props {
@@ -47,6 +48,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </script>
   </head>
   <body>
+    <canvas class="trail" aria-hidden="true"></canvas>
     <a class="skip-link" href="#resume">Skip to content</a>
     <div class="progress" aria-hidden="true"><span></span></div>
     <Nav />
@@ -55,10 +57,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </main>
     <Footer />
     <AboutPanel />
+    <Frog />
 
     <script>
       import '../scripts/ui';
       import '../scripts/motion';
+      import '../scripts/trail';
     </script>
   </body>
 </html>
