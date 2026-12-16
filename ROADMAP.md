@@ -112,7 +112,7 @@ Clicking a project opens a view that **houses a live demo**, not just a descript
 ### Phase 6: Ship
 - [ ] Lighthouse: 95+ on Performance, Accessibility, Best Practices, SEO
 - [ ] Keyboard + screen-reader pass (focus states, alt text, headings order)
-- [ ] Deploy: GitHub Pages via the official `withastro/action`, plus the custom domain (`dominicvicente.co`)
+- [ ] Deploy: GitHub Pages via the official `withastro/action`, plus the custom domain (`dominic-vicente.com`, registered at Network Solutions)
 - [ ] Activate FormSubmit (first real submission sends a confirmation email to the inbox)
 - [ ] Analytics (Plausible / Vercel Analytics), optional
 
