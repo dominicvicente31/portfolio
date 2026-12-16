@@ -28,7 +28,7 @@ index.html        All sections; content placeholders are marked TODO(content)
 css/tokens.css    Colors, fonts, type scale, spacing, motion. Restyle from here
 css/main.css      Layout + components, organized by section
 js/main.js        Progress bar, active nav, copy email, then all GSAP/Lenis motion
-assets/           resume.pdf, project images, favicon (add these)
+assets/           Resume PDF + preview images; add project images, favicon
 ```
 
 Run locally: `npx serve .` (or the VS Code "Live Server" extension).
@@ -57,12 +57,16 @@ Run locally: `npx serve .` (or the VS Code "Live Server" extension).
 
 ### Phase 1: Real content (do this before polishing)
 - [ ] Positioning line for the hero (who you are + what you do, ≤ 12 words)
-- [ ] Export resume → `assets/resume.pdf`
+- [x] Resume → `assets/Dominic-Vicente-Resume.pdf` + preview/lightbox images
+- [x] Content from resume: experience, projects, skills, certifications
 - [ ] Summary, skills, education/certs
 - [ ] 3–4 projects: title, year, 1-line problem, 1 result, stack, links
 - [ ] Experience: role, company, dates, 2–3 impact bullets each
 - [ ] Email, LinkedIn, GitHub
 - [ ] Favicon + social preview image (`og:image`)
+
+- [x] Resume preview card → lightbox (zoom, open, download PDF)
+- [x] Live GitHub contribution graph (public proxy API, refreshed each page load)
 
 ### Phase 2: Visual identity
 - [x] Accent color: ForestGreen `#228B22` (dark mode uses `#3CB43C`)
@@ -82,13 +86,24 @@ Run locally: `npx serve .` (or the VS Code "Live Server" extension).
 - [ ] Mobile menu (currently only "Contact" shows under 600px)
 - [ ] Sticky section headings that pin while content scrolls past (try on Projects first)
 
-### Phase 4: Personality (optional)
-- [ ] Project case-study overlay/modal (the reference uses a "case study ✕" overlay)
+### Phase 4: Project live demos
+Clicking a project opens a view that **houses a live demo**, not just a description.
+- [ ] Project view: overlay (`<dialog>` + View Transitions) in Track 1, then a real `/projects/<slug>` page in Track 2
+- [ ] Layout: demo first (large frame), then problem → my role → how it works → what's next
+- [ ] **AI Construction Safety Platform:** embed the interactive Figma prototype (`figma.com/embed?...`, no hosting needed)
+- [ ] **Jobsite Safety Agent:** it runs locally today, so stage the demo in three steps:
+  1. Short screen recording (MP4/WebM, autoplay muted, with captions) as a fallback that always works
+  2. Sandboxed web demo with sample data, embedded via `<iframe>` (host on Vercel/Render/Fly; rate-limit any LLM calls)
+  3. Link to the real hosted product once it moves to a server
+- [ ] Each demo gets a poster image + "Open full screen ↗" link; lazy-load iframes so the main page stays fast
+- [ ] Fallback when a demo is down: show the recording instead of a broken frame
+
+### Phase 5: Personality (optional)
 - [ ] Hand-written annotations (e.g. Caveat font) pointing at things
 - [ ] Small playful section, e.g. draggable objects or an "outside of work" strip
 - [ ] Contact form (Formspree / Netlify Forms) in addition to email
 
-### Phase 5: Ship
+### Phase 6: Ship
 - [ ] Lighthouse: 95+ on Performance, Accessibility, Best Practices, SEO
 - [ ] Keyboard + screen-reader pass (focus states, alt text, headings order)
 - [ ] Self-host fonts as `woff2` + preload (the reference does this)
@@ -119,7 +134,7 @@ src/
     projects/[slug].astro       case-study pages (new)
   styles/tokens.css  main.css   moved as-is
   scripts/motion.ts             main.js split: ui.ts + motion.ts
-public/resume.pdf  favicon.svg
+public/Dominic-Vicente-Resume.pdf  favicon.svg
 ```
 
 ### Steps
@@ -129,7 +144,7 @@ public/resume.pdf  favicon.svg
 4. [ ] Port `index.html` section-by-section into components. Diff screenshots against Track 1 after each.
 5. [ ] Define content collections (`src/content.config.ts`) with a Zod schema; move projects + jobs into Markdown.
 6. [ ] Port `js/main.js` → `src/scripts/` as a bundled `<script>` in `Base.astro`; keep the `.motion` gate inline.
-7. [ ] Add `projects/[slug].astro` case-study pages; use Astro View Transitions for card → page morph.
+7. [ ] Add `projects/[slug].astro` pages that house each live demo (see Phase 4); frontmatter gets `demo: { type: figma | iframe | video, url, poster }`. Use Astro View Transitions for the card → page morph.
 8. [ ] Replace `.mock` placeholders with `<Image>` (auto WebP/AVIF + `srcset`).
 9. [ ] Deploy: GitHub Pages via the official `withastro/action`, or Netlify/Vercel (zero config).
 10. [ ] Parity check (Lighthouse + visual) → merge to `main`.
