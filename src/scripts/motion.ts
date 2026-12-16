@@ -32,7 +32,10 @@ function init() {
       const target = a.hash && document.querySelector<HTMLElement>(a.hash);
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: -72, force: true });
+      const go = () => lenis.scrollTo(target, { offset: -72, force: true });
+      // A link inside a still-closing overlay (About panel) scrolls once the page unlocks.
+      if (root.classList.contains('is-locked')) addEventListener('scroll:unlock', go, { once: true });
+      else go();
       history.replaceState(null, '', a.hash);
     });
   });
