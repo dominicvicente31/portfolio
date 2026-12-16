@@ -1,10 +1,25 @@
 # portfolio
 professional portfolio for Dominic Vicente.
 
-Static single-page site with no build step. Run locally with:
+Built with [Astro](https://astro.build), GSAP + ScrollTrigger and Lenis. Requires Node 22.23+.
 
 ```
-npx serve .
+npm install
+npm run dev       # local dev server with hot reload
+npm run build     # static site → dist/
+npm run preview   # serve the built site
 ```
+
+## Where things live
+
+| Change | Edit |
+|---|---|
+| Name, email, links, hero facts | `src/data/site.ts` |
+| Resume section (skills, certs, coursework…) | `src/data/resume.ts` |
+| Projects | `src/content/projects/*.md` (one file each) |
+| Experience timeline | `src/content/experience/*.md` |
+| Colors, fonts, spacing | `src/styles/tokens.css` |
+| Animations | `src/scripts/motion.ts` |
+| Resume PDF | `public/Dominic-Vicente-Resume.pdf` (and `src/assets/resume.webp` preview) |
 
 See [ROADMAP.md](ROADMAP.md) for the design plan and next steps.

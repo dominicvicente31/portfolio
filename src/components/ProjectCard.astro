@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { title, featured, meta, summary, highlights, stack, links } = Astro.props.project.data;
+---
+
+<article class:list={['project', 'reveal', { 'project--featured': featured }]} data-tilt>
+  <div class="project__media" aria-hidden="true">
+    <!-- TODO(asset): screenshot of the project -->
+    <div class="mock"><span></span><span></span>{featured && <span></span>}</div>
+  </div>
+  <div class="project__body">
+    <p class="project__meta">{meta}</p>
+    <h3>{title}</h3>
+    <p>{summary}</p>
+    {highlights.length > 0 && <ul class="ticks">{highlights.map((h) => <li>{h}</li>)}</ul>}
+    {stack.length > 0 && <ul class="chips chips--sm">{stack.map((s) => <li>{s}</li>)}</ul>}
+    <div class="project__links">
+      {
+        links.map((l) => (
+          <a class:list={['btn', { 'btn--primary': l.primary }]} href={l.href} target="_blank" rel="noopener">
+            {l.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</article>

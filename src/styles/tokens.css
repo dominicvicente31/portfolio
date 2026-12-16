@@ -11,9 +11,9 @@
   --accent-ink: #ffffff;
 
   /* Type */
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-body: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
   --fs-hero: clamp(2.5rem, 7vw, 5.5rem);
   --fs-h2: clamp(2rem, 4.5vw, 3.5rem);

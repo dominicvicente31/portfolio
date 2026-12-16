@@ -1,0 +1,60 @@
+---
+import SectionHead from './SectionHead.astro';
+import ResumePreview from './ResumePreview.astro';
+import { summary, education, strengths, skills, certifications, coursework, direction } from '../data/resume';
+---
+
+<section id="resume" class="section">
+  <SectionHead index="01" title="Practical AI, built by someone who wants to ship it." />
+
+  <div class="resume">
+    <div class="resume__col">
+      <div class="resume__summary reveal">
+        <p class="lead">{summary[0]}</p>
+        {summary.slice(1).map((p) => <p>{p}</p>)}
+      </div>
+      <ResumePreview />
+    </div>
+
+    <div class="resume__col">
+      <div class="resume__block reveal">
+        <h3>Education</h3>
+        <dl class="kv">{education.map((e) => <><dt>{e.label}</dt><dd>{e.value}</dd></>)}</dl>
+      </div>
+
+      <div class="resume__block reveal">
+        <h3>What I bring</h3>
+        <ul class="ticks">{strengths.map((s) => <li>{s}</li>)}</ul>
+      </div>
+
+      <div class="resume__block reveal">
+        <h3>Technical skills</h3>
+        {
+          skills.map((s) => (
+            <div class="skillset">
+              <h4>{s.group}</h4>
+              <ul class="chips chips--sm">{s.items.map((item) => <li>{item}</li>)}</ul>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="resume__block reveal">
+        <h3>Certifications</h3>
+        <dl class="kv">{certifications.map((c) => <><dt>{c.label}</dt><dd>{c.value}</dd></>)}</dl>
+      </div>
+
+      <div class="resume__block reveal">
+        <h3>Coursework</h3>
+        <dl class="kv">{coursework.map((c) => <><dt>{c.label}</dt><dd>{c.value}</dd></>)}</dl>
+      </div>
+    </div>
+
+    <div class="resume__block resume__block--wide reveal">
+      <h3>Direction</h3>
+      <ol class="direction">
+        {direction.map((d) => <li><span>{d.when}</span><strong>{d.title}</strong>{d.text}</li>)}
+      </ol>
+    </div>
+  </div>
+</section>

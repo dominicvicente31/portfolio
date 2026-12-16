@@ -1,0 +1,23 @@
+---
+import { nav } from '../data/site';
+---
+
+<header class="nav">
+  <a class="nav__logo" href="#top" aria-label="Back to top">DV</a>
+  <nav aria-label="Sections">
+    <ul class="nav__links" id="nav-links">
+      {
+        nav.map((item, i) => (
+          <li style={`--i:${i}`}>
+            <a href={item.href} class:list={{ nav__cta: item.cta }}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+    <span></span><span></span>
+  </button>
+</header>

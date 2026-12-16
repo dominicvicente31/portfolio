@@ -1,0 +1,31 @@
+---
+import SectionHead from './SectionHead.astro';
+import MailForm from './MailForm.astro';
+import { site } from '../data/site';
+---
+
+<section id="contact" class="section contact">
+  <SectionHead index="04" title="Let's build something." />
+
+  <div class="contact__grid">
+    <div class="contact__info">
+      <p class="lead reveal">
+        I'm looking for Summer 2027 software engineering and ML/AI internships in Los Angeles or San Diego, and I'm
+        open to remote. Send me a message here or email me directly.
+      </p>
+
+      <div class="contact__email reveal">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <button class="btn btn--sm" type="button" data-copy={site.email}>Copy</button>
+      </div>
+
+      <ul class="contact__links reveal">
+        <li><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href={`https://github.com/${site.github}`} target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href={site.resumePdf} download>Resume (PDF) ↓</a></li>
+      </ul>
+    </div>
+
+    <MailForm />
+  </div>
+</section>

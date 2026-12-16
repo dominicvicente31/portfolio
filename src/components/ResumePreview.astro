@@ -1,0 +1,36 @@
+---
+// Thumbnail of the resume that opens a zoomable lightbox (scripts/lightbox.ts).
+import { Image } from 'astro:assets';
+import resumeImg from '../assets/resume.webp';
+import { site } from '../data/site';
+---
+
+<figure class="resume-preview reveal">
+  <button type="button" class="resume-preview__open" data-open="resume-dialog" aria-label="Enlarge resume">
+    <Image src={resumeImg} width={720} widths={[360, 720]} sizes="(max-width: 860px) 100vw, 540px" alt="Preview of Dominic Vicente's one-page resume" />
+    <span class="resume-preview__hint" aria-hidden="true">⤢ Click to enlarge</span>
+  </button>
+  <figcaption class="resume-preview__actions">
+    <a class="btn btn--primary" href={site.resumePdf} download>Download PDF ↓</a>
+    <a class="btn" href={site.resumePdf} target="_blank" rel="noopener">Open in new tab ↗</a>
+  </figcaption>
+</figure>
+
+<dialog class="lightbox" id="resume-dialog" aria-label="Resume">
+  <div class="lightbox__bar">
+    <span class="lightbox__title">Resume · 1 page</span>
+    <div class="lightbox__tools">
+      <button class="btn btn--sm" type="button" data-zoom aria-pressed="false">Zoom in</button>
+      <a class="btn btn--sm" href={site.resumePdf} target="_blank" rel="noopener">Open PDF ↗</a>
+      <a class="btn btn--sm btn--primary" href={site.resumePdf} download>Download PDF ↓</a>
+      <button class="btn btn--sm lightbox__close" type="button" data-close aria-label="Close">✕</button>
+    </div>
+  </div>
+  <div class="lightbox__body" data-lenis-prevent>
+    <Image src={resumeImg} width={1700} loading="lazy" alt="Dominic Vicente's resume: education, experience, projects, technical skills and activities" />
+  </div>
+</dialog>
+
+<script>
+  import '../scripts/lightbox';
+</script>
