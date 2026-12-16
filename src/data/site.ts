@@ -5,7 +5,7 @@ export const site = {
   description:
     'Dominic Vicente, computer science student at San Diego State University building applied AI: computer-vision safety pipelines and Claude-powered apps. Seeking Summer 2027 SWE and ML/AI internships.',
 
-  email: 'domvicente31@gmail.com', // shown on the page
+  email: 'dominicvicente31@gmail.com', // shown on the page
   mailTo: 'dominicvicente31@gmail.com', // where the contact form delivers
   github: 'dominicvicente31',
   linkedin: 'https://www.linkedin.com/in/dominic-vicente-b5852827a/',

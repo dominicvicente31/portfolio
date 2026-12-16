@@ -1,6 +1,8 @@
 ---
 import SectionHead from './SectionHead.astro';
 import ResumePreview from './ResumePreview.astro';
+import { Image } from 'astro:assets';
+import sdsuLogo from '../assets/sdsu-logo.svg';
 import { summary, education, strengths, skills, certifications, coursework, direction } from '../data/resume';
 ---
 
@@ -17,9 +19,12 @@ import { summary, education, strengths, skills, certifications, coursework, dire
     </div>
 
     <div class="resume__col">
-      <div class="resume__block reveal">
+      <div class="resume__block edu reveal">
         <h3>Education</h3>
-        <dl class="kv">{education.map((e) => <><dt>{e.label}</dt><dd>{e.value}</dd></>)}</dl>
+        <div class="edu__row">
+          <Image src={sdsuLogo} width={88} class="edu__logo" alt="San Diego State University logo" />
+          <dl class="kv">{education.map((e) => <><dt>{e.label}</dt><dd>{e.value}</dd></>)}</dl>
+        </div>
       </div>
 
       <div class="resume__block reveal">

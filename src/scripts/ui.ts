@@ -22,7 +22,7 @@ onScroll();
 
 // Highlight the nav link for the section currently in view.
 const links = new Map(
-  [...document.querySelectorAll<HTMLAnchorElement>('.nav__links a')].map((a) => [a.hash.slice(1), a]),
+  [...document.querySelectorAll<HTMLAnchorElement>('.nav__links a, .nav__cta')].map((a) => [a.hash.slice(1), a]),
 );
 const spy = new IntersectionObserver(
   (entries) => {
