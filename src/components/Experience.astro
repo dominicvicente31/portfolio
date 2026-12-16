@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import SectionHead from './SectionHead.astro';
+
+const entries = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="experience" class="section">
+  <SectionHead index="03" title="Where I've worked." />
+  <ol class="timeline">
+    {
+      entries.map(({ data }) => (
+        <li class="job reveal">
+          <div class="job__when">
+            {data.when}
+            <br />
+            {data.location}
+          </div>
+          <div class="job__what">
+            <h3>
+              {data.role} <span>· {data.org}</span>
+            </h3>
+            <ul>{data.bullets.map((b) => <li>{b}</li>)}</ul>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>

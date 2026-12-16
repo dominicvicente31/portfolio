@@ -1,0 +1,58 @@
+---
+// Full-screen "About me" panel. Opened from the avatar in the nav; scripts/about.ts
+// grows it out of the avatar as an expanding circle and shrinks it back on close.
+import Avatar from './Avatar.astro';
+import { about } from '../data/about';
+import { site } from '../data/site';
+---
+
+<dialog class="about" id="about" aria-labelledby="about-title" data-lenis-prevent>
+  <button class="about__close" type="button" data-about-close aria-label="Close about me">✕</button>
+
+  <div class="about__inner">
+    <aside class="about__side">
+      <div data-about-item><Avatar size={280} class="about__photo" /></div>
+      <dl class="about__facts" data-about-item>
+        {
+          about.facts.map((f) => (
+            <div>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </aside>
+
+    <div class="about__main">
+      <p class="eyebrow" data-about-item>About me</p>
+      <h2 id="about-title" class="about__title" data-about-item>Hi, I'm <em>Dominic</em>.</h2>
+      {about.bio.map((p, i) => <p class:list={['about__bio', { lead: i === 0 }]} data-about-item>{p}</p>)}
+
+      <div class="about__block" data-about-item>
+        <h3>Right now</h3>
+        <ul class="ticks">{about.now.map((n) => <li>{n}</li>)}</ul>
+      </div>
+
+      {
+        about.interests.length > 0 && (
+          <div class="about__block" data-about-item>
+            <h3>Outside of code</h3>
+            <ul class="chips">{about.interests.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        )
+      }
+
+      <div class="about__links" data-about-item>
+        <a class="btn btn--primary" href="#contact" data-about-close>Get in touch</a>
+        <a class="btn" href={site.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href={`https://github.com/${site.github}`} target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href={site.resumePdf} download>Resume ↓</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import '../scripts/about';
+</script>

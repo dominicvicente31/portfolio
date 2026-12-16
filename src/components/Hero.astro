@@ -1,0 +1,30 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="top" class="hero">
+  <p class="status hero-in"><i aria-hidden="true"></i>{site.status}</p>
+  <h1 class="hero__title">Building AI that works on <em>real</em> job sites.</h1>
+  <p class="hero__sub hero-in">
+    I'm Dominic, a third-year computer science student at San Diego State University. I build applied AI, from
+    computer-vision safety pipelines for construction sites to Claude-powered apps with the tests to back them up,
+    and I'm steering toward machine learning and computational biology.
+  </p>
+  <div class="hero__actions hero-in">
+    <a class="btn btn--primary" href="#projects">See my projects</a>
+    <a class="btn" href="#resume">View resume</a>
+  </div>
+  <dl class="facts hero-in">
+    {
+      site.facts.map((f) => (
+        <div>
+          <dt>{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <a class="hero__scroll hero-in" href="#resume" aria-label="Scroll to resume">
+    <span>Scroll</span><i aria-hidden="true"></i>
+  </a>
+</section>

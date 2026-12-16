@@ -1,0 +1,28 @@
+---
+import Avatar from './Avatar.astro';
+import { nav } from '../data/site';
+---
+
+<header class="nav">
+  <a class="nav__logo" href="#top" aria-label="Back to top">DV</a>
+  <nav aria-label="Sections">
+    <ul class="nav__links" id="nav-links">
+      {
+        nav.map((item, i) => (
+          <li style={`--i:${i}`}>
+            <a href={item.href} class:list={{ nav__cta: item.cta }}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <button class="nav__about" type="button" data-about-open aria-haspopup="dialog" aria-controls="about" aria-expanded="false">
+    <Avatar size={36} />
+    <span class="nav__about-label">About me</span>
+  </button>
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+    <span></span><span></span>
+  </button>
+</header>
