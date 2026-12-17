@@ -4,6 +4,7 @@ org: BIA Jobsite Safety Intelligence
 when: Oct – Dec 2026
 location: San Diego, CA
 order: 1
+logo: datanet.png
 bullets:
   - "Built an end-to-end video safety pipeline in Python with FastAPI and Docker: each frame goes through an RT-DETR people detector, then tracking."
   - "Wrote the safety rules on top of tracking: restricted-zone entry, time in zone, vehicle proximity, and near misses."

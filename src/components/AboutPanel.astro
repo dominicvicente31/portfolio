@@ -38,7 +38,16 @@ import { site } from '../data/site';
         about.interests.length > 0 && (
           <div class="about__block" data-about-item>
             <h3>Outside of code</h3>
-            <ul class="inline-list">{about.interests.map((i) => <li>{i}</li>)}</ul>
+            <ul class="interests">
+              {
+                about.interests.map((i) => (
+                  <li>
+                    <strong>{i.name}</strong>
+                    <span>{i.detail}</span>
+                  </li>
+                ))
+              }
+            </ul>
           </div>
         )
       }

@@ -31,6 +31,7 @@ const experience = defineCollection({
     when: z.string(),
     location: z.string(),
     order: z.number(),
+    logo: z.string().optional(), // file name in src/assets/logos/
     bullets: z.array(z.string()),
   }),
 });
