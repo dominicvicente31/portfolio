@@ -141,7 +141,7 @@ if (canvas && !reducedMotion) {
   }
 
   // Click / tap: a full ripple that reaches every edge of the screen. Rate-limited so it
-  // stays special: mouse clicks at most every 250ms, touch at most every 1.5s, and never
+  // stays special: mouse clicks at most every 250ms, touch at most once per second, and never
   // more than 4 click ripples alive at once.
   const CLICK_LIFE = 4200;
   const MAX_CLICK_RIPPLES = 4;
@@ -170,7 +170,7 @@ if (canvas && !reducedMotion) {
     (e) => {
       const type = (e as PointerEvent).pointerType;
       if (e.detail === 0 || !type || type === 'mouse') return; // keyboard-activated or mouse (handled above)
-      splashAt(e.clientX, e.clientY, 1500);
+      splashAt(e.clientX, e.clientY, 1000);
     },
     { passive: true },
   );
