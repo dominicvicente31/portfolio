@@ -37,7 +37,7 @@ if (canvas && !reducedMotion) {
   const rgba = ([r, g, b]: RGB, a: number) => `rgba(${r},${g},${b},${a})`;
 
   const resize = () => {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(devicePixelRatio || 1, 3) // stays sharp when zoomed in;
     canvas.width = innerWidth * dpr;
     canvas.height = innerHeight * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

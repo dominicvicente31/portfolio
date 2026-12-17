@@ -23,3 +23,7 @@ npm run preview   # serve the built site
 | Resume PDF | `public/Dominic-Vicente-Resume.pdf` (and `src/assets/resume.webp` preview) |
 
 See [ROADMAP.md](ROADMAP.md) for the design plan and next steps.
+
+## License
+
+© 2026 Dominic Vicente. All rights reserved. The source is public for viewing only; see [LICENSE](LICENSE).
