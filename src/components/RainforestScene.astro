@@ -1,0 +1,315 @@
+---
+// Decorative rainforest illustration for project cards. `seed` gives each card its own
+// arrangement. Layers (data-depth) parallax on scroll in scripts/motion.ts; sway, mist,
+// waterfall, sunbeams, wildlife and ripples are CSS animations (off for reduced motion).
+// Colors are --rf-* tokens in main.css (light and dark).
+interface Props {
+  seed?: number;
+}
+const { seed = 1 } = Astro.props;
+
+// Small deterministic PRNG (mulberry32) so a card always renders the same scene.
+let state = seed * 9973;
+const rand = () => {
+  state = (state + 0x6d2b79f5) | 0;
+  let t = Math.imul(state ^ (state >>> 15), 1 | state);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+const between = (a: number, b: number) => a + rand() * (b - a);
+const pick = <T,>(list: T[]) => list[Math.floor(rand() * list.length)];
+const f = (n: number) => n.toFixed(1);
+
+const GROUND = 214;
+const id = `rf${seed}`;
+const sunX = between(280, 350);
+
+const canopy = Array.from({ length: 10 }, (_, i) => ({
+  cx: i * 44 + between(-12, 12),
+  cy: between(128, 152),
+  rx: between(34, 52),
+  ry: between(26, 40),
+}));
+const fall = { x: between(150, 240), top: between(96, 116) };
+const emergents = [between(40, 130), between(270, 360)].map((x) => ({ x, h: between(140, 172), d: between(0, 4) }));
+const rounds = Array.from({ length: 5 }, (_, i) => ({ x: 24 + i * 88 + between(-18, 18), h: between(64, 100), s: between(0.85, 1.15), d: between(0, 4) }));
+const bushes = Array.from({ length: 6 }, (_, i) => ({ x: 14 + i * 72 + between(-14, 14), s: between(0.8, 1.2), d: between(0, 4) }));
+const palms = [between(18, 90), between(170, 235), between(312, 384)].map((x) => ({
+  x,
+  h: between(78, 118),
+  lean: between(-16, 16),
+  d: between(0, 4),
+}));
+const ferns = Array.from({ length: 8 }, (_, i) => ({ x: i * 54 + between(0, 26), s: between(0.7, 1.2), d: between(0, 4) }));
+const vines = Array.from({ length: 3 }, () => ({ x: between(20, 380), len: between(36, 70) }));
+const reeds = Array.from({ length: 2 }, () => ({ x: between(40, 360), n: 4 }));
+const pads = Array.from({ length: 3 }, () => ({ x: between(30, 370), y: between(224, 242), r: between(7, 11) }));
+const rocks = Array.from({ length: 3 }, () => ({ x: between(20, 380), rx: between(8, 14) }));
+const flies = Array.from({ length: 9 }, () => ({ x: between(16, 384), y: between(70, 196), d: between(0, 4) }));
+const butterflies = Array.from({ length: 2 }, () => ({ x: between(40, 320), y: between(90, 170), d: between(0, 9) }));
+const birds = Array.from({ length: 2 }, (_, i) => ({ y: between(26, 60), s: between(0.8, 1.1), d: between(0, 26) + i * 5 }));
+
+const FLOWERS = ['#e8455a', '#ff9f40', '#ff7fb0', '#f25f8a'];
+const LEAF = 'M0 0 Q 7 -14 0 -30 Q -7 -14 0 0Z';
+const FROND = 'M0 0 Q 17 -11 38 3 Q 17 -2 0 0Z';
+const MONSTERA = 'M0 0 C -34 -8 -54 -46 -24 -74 C -8 -88 20 -84 30 -64 C 48 -34 32 -8 0 0Z';
+const PAD = (r: number) => `M0 0 L ${f(r)} -2 A ${f(r)} ${f(r * 0.45)} 0 1 1 ${f(r)} 2 Z`;
+---
+
+<svg class="rf" viewBox="0 0 400 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--rf-sky1)" />
+      <stop offset="1" stop-color="var(--rf-sky2)" />
+    </linearGradient>
+    <linearGradient id={`${id}-water`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--rf-water1)" />
+      <stop offset="1" stop-color="var(--rf-water2)" />
+    </linearGradient>
+    <linearGradient id={`${id}-fall`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--rf-fall1)" />
+      <stop offset="1" stop-color="var(--rf-fall2)" />
+    </linearGradient>
+    <linearGradient id={`${id}-ray`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="var(--rf-ray)" stop-opacity=".55" />
+      <stop offset="1" stop-color="var(--rf-ray)" stop-opacity="0" />
+    </linearGradient>
+    <filter id={`${id}-blur`} x="-20%" y="-200%" width="140%" height="500%">
+      <feGaussianBlur stdDeviation="7" />
+    </filter>
+  </defs>
+
+  <!-- sky -->
+  <rect width="400" height="250" fill={`url(#${id}-sky)`} />
+  <circle class="rf__sun" cx={f(sunX)} cy="56" r="24" />
+  {
+    birds.map((b) => (
+      <g transform={`translate(0 ${f(b.y)}) scale(${f(b.s)})`}>
+        <g class="rf__glide" style={`--d:${f(b.d)}s`}>
+          <path class="rf__flap" d="M-7 0 Q -3.5 -4 0 0 Q 3.5 -4 7 0" fill="none" stroke="var(--rf-bird)" stroke-width="1.4" stroke-linecap="round" />
+        </g>
+      </g>
+    ))
+  }
+
+  <!-- far canopy -->
+  <g class="rf__layer" data-depth="0.25">
+    {canopy.map((c) => <ellipse cx={f(c.cx)} cy={f(c.cy)} rx={f(c.rx)} ry={f(c.ry)} fill="var(--rf-far)" />)}
+    <rect y="150" width="400" height="70" fill="var(--rf-far)" />
+  </g>
+
+  <!-- waterfall over a mossy cliff -->
+  <g class="rf__layer" data-depth="0.35">
+    <path
+      d={`M${f(fall.x - 40)} ${GROUND} L ${f(fall.x - 30)} ${f(fall.top + 8)} Q ${f(fall.x)} ${f(fall.top - 8)} ${f(fall.x + 30)} ${f(fall.top + 6)} L ${f(fall.x + 42)} ${GROUND} Z`}
+      fill="var(--rf-cliff)"
+    />
+    <path d={`M${f(fall.x - 30)} ${f(fall.top + 8)} Q ${f(fall.x)} ${f(fall.top - 8)} ${f(fall.x + 30)} ${f(fall.top + 6)}`} fill="none" stroke="var(--rf-mid)" stroke-width="5" stroke-linecap="round" />
+    <rect x={f(fall.x - 11)} y={f(fall.top + 2)} width="22" height={f(GROUND - fall.top - 2)} rx="4" fill={`url(#${id}-fall)`} />
+    <g class="rf__fall" stroke="var(--rf-fall1)" stroke-width="1.4" stroke-linecap="round">
+      {[-7, -2, 3, 8].map((dx, i) => (
+        <line x1={f(fall.x + dx)} y1={f(fall.top + 4)} x2={f(fall.x + dx)} y2={GROUND} style={`--d:${i * 0.3}s`} />
+      ))}
+    </g>
+    <ellipse class="rf__foam" cx={f(fall.x)} cy={GROUND - 1} rx="20" ry="5" fill="var(--rf-fall1)" />
+  </g>
+
+  <!-- sunbeams slanting through the canopy -->
+  <g class="rf__rays">
+    {[0, 1, 2].map((i) => (
+      <polygon
+        points={`${f(sunX - 30 - i * 46)},0 ${f(sunX - 6 - i * 46)},0 ${f(sunX - 96 - i * 60)},${GROUND} ${f(sunX - 150 - i * 60)},${GROUND}`}
+        fill={`url(#${id}-ray)`}
+        style={`--d:${i * 1.7}s`}
+      />
+    ))}
+  </g>
+
+  <ellipse class="rf__mist" cx="120" cy="150" rx="140" ry="16" filter={`url(#${id}-blur)`} />
+
+  <!-- mid: emergent trees (buttress roots, bark) and round canopy trees (shaded, highlighted) -->
+  <g class="rf__layer" data-depth="0.5">
+    {
+      emergents.map((t) => (
+        <g class="rf__sway" style={`--d:${f(t.d)}s`}>
+          <path d={`M${f(t.x - 14)} ${GROUND} Q ${f(t.x - 4)} ${GROUND - 6} ${f(t.x - 3)} ${GROUND - 22} L ${f(t.x + 3)} ${GROUND - 22} Q ${f(t.x + 4)} ${GROUND - 6} ${f(t.x + 14)} ${GROUND} Z`} fill="var(--rf-trunk)" />
+          <rect x={f(t.x - 3)} y={f(GROUND - t.h)} width="6" height={f(t.h)} fill="var(--rf-trunk)" />
+          {[0.3, 0.5, 0.7].map((k) => (
+            <line x1={f(t.x - 1)} y1={f(GROUND - t.h * k)} x2={f(t.x + 1.5)} y2={f(GROUND - t.h * k - 6)} stroke="var(--rf-bark)" stroke-width="1" />
+          ))}
+          <ellipse cx={f(t.x)} cy={f(GROUND - t.h + 4)} rx="44" ry="10" fill="var(--rf-shade)" />
+          <ellipse cx={f(t.x)} cy={f(GROUND - t.h)} rx="46" ry="14" fill="var(--rf-mid)" />
+          <ellipse cx={f(t.x - 8)} cy={f(GROUND - t.h - 10)} rx="32" ry="12" fill="var(--rf-mid2)" />
+          <ellipse cx={f(t.x - 16)} cy={f(GROUND - t.h - 14)} rx="14" ry="5" fill="var(--rf-hi)" />
+        </g>
+      ))
+    }
+    {
+      rounds.map((t) => (
+        <g class="rf__sway" style={`--d:${f(t.d)}s`}>
+          <rect x={f(t.x - 3)} y={f(GROUND - t.h)} width="6" height={f(t.h)} fill="var(--rf-trunk)" />
+          <line x1={f(t.x)} y1={f(GROUND - t.h * 0.5)} x2={f(t.x + 9)} y2={f(GROUND - t.h * 0.5 - 10)} stroke="var(--rf-trunk)" stroke-width="2" />
+          <circle cx={f(t.x - 14 * t.s)} cy={f(GROUND - t.h + 10)} r={f(16 * t.s)} fill="var(--rf-mid2)" />
+          <circle cx={f(t.x + 15 * t.s)} cy={f(GROUND - t.h + 8)} r={f(17 * t.s)} fill="var(--rf-mid2)" />
+          <circle cx={f(t.x)} cy={f(GROUND - t.h - 4)} r={f(22 * t.s)} fill="var(--rf-mid)" />
+          <circle cx={f(t.x - 7 * t.s)} cy={f(GROUND - t.h - 12 * t.s)} r={f(8 * t.s)} fill="var(--rf-hi)" />
+        </g>
+      ))
+    }
+  </g>
+
+  <!-- understory bushes with flowers -->
+  <g class="rf__layer" data-depth="0.7">
+    {
+      bushes.map((b) => (
+        <g transform={`translate(${f(b.x)} ${GROUND}) scale(${f(b.s)})`}>
+          <g class="rf__sway rf__sway--fern" style={`--d:${f(b.d)}s`}>
+            <circle cx="-12" cy="-8" r="11" fill="var(--rf-bush)" />
+            <circle cx="10" cy="-9" r="12" fill="var(--rf-bush)" />
+            <circle cx="0" cy="-16" r="12" fill="var(--rf-mid2)" />
+            {[[-10, -16], [6, -20], [13, -8]].map(([x, y]) => (
+              <g transform={`translate(${x} ${y})`}>
+                <circle r="2.6" fill={pick(FLOWERS)} />
+                <circle r="0.9" fill="#ffe27a" />
+              </g>
+            ))}
+          </g>
+        </g>
+      ))
+    }
+  </g>
+
+  <ellipse class="rf__mist rf__mist--low" cx="300" cy="196" rx="160" ry="12" filter={`url(#${id}-blur)`} />
+
+  <!-- pond: shimmer, ripples, lily pads with a lotus, and shoreline rocks -->
+  <rect y={GROUND} width="400" height={250 - GROUND} fill={`url(#${id}-water)`} />
+  <g class="rf__shimmer" stroke="var(--rf-ripple)" stroke-width="1" stroke-linecap="round">
+    {[0, 1, 2, 3, 4].map((i) => {
+      const x = between(10, 370);
+      const y = between(220, 246);
+      return <line x1={f(x)} y1={f(y)} x2={f(x + between(10, 24))} y2={f(y)} style={`--d:${f(i * 0.7)}s`} />;
+    })}
+  </g>
+  <g class="rf__ripples" fill="none" stroke="var(--rf-ripple)" stroke-width="1.2">
+    <ellipse cx={f(between(60, 140))} cy="230" rx="18" ry="3" />
+    <ellipse cx={f(between(220, 340))} cy="236" rx="18" ry="3" style="--d:1.6s" />
+  </g>
+  {
+    pads.map((p, i) => (
+      <g transform={`translate(${f(p.x)} ${f(p.y)})`}>
+        <path d={PAD(p.r)} transform={`translate(${f(-p.r)} 0)`} fill="var(--rf-pad)" />
+        {i === 0 && (
+          <g transform="translate(1 -2)">
+            <ellipse cx="-3" cy="-3" rx="2.4" ry="5" transform="rotate(-30)" fill="var(--rf-lotus)" />
+            <ellipse cx="3" cy="-3" rx="2.4" ry="5" transform="rotate(30)" fill="var(--rf-lotus)" />
+            <ellipse cx="0" cy="-4" rx="2.6" ry="5.5" fill="var(--rf-lotus)" />
+            <circle cx="0" cy="-2" r="1.3" fill="#ffe27a" />
+          </g>
+        )}
+      </g>
+    ))
+  }
+  {rocks.map((r) => <ellipse cx={f(r.x)} cy={GROUND + 1} rx={f(r.rx)} ry={f(r.rx * 0.45)} fill="var(--rf-rock)" />)}
+
+  <!-- near: reeds, palms, ferns and hanging vines -->
+  <g class="rf__layer" data-depth="0.9">
+    {
+      reeds.map((r) => (
+        <g class="rf__sway rf__sway--fern" style={`--d:${f(r.x / 100)}s`}>
+          {Array.from({ length: r.n }, (_, i) => {
+            const x = r.x + i * 4;
+            const h = 22 + (i % 2) * 8;
+            return (
+              <g>
+                <line x1={f(x)} y1={GROUND + 4} x2={f(x + 1)} y2={f(GROUND - h)} stroke="var(--rf-reed)" stroke-width="1.4" />
+                {i % 2 === 0 && <ellipse cx={f(x + 1)} cy={f(GROUND - h + 4)} rx="1.8" ry="4.5" fill="var(--rf-cattail)" />}
+              </g>
+            );
+          })}
+        </g>
+      ))
+    }
+    {
+      palms.map((p) => {
+        const topX = p.x + p.lean;
+        const topY = GROUND - p.h;
+        return (
+          <g class="rf__sway rf__sway--palm" style={`--d:${f(p.d)}s`}>
+            <path d={`M${f(p.x)} ${GROUND} Q ${f(p.x + p.lean * 0.2)} ${f(GROUND - p.h * 0.6)} ${f(topX)} ${f(topY)}`} fill="none" stroke="var(--rf-trunk)" stroke-width="5" stroke-linecap="round" />
+            <path d={`M${f(p.x)} ${GROUND} Q ${f(p.x + p.lean * 0.2)} ${f(GROUND - p.h * 0.6)} ${f(topX)} ${f(topY)}`} fill="none" stroke="var(--rf-bark)" stroke-width="5" stroke-dasharray="1.5 6" />
+            {[-168, -132, -96, -58, -22, 14].map((a, i) => (
+              <path d={FROND} transform={`translate(${f(topX)} ${f(topY)}) rotate(${a})`} fill={i % 2 ? 'var(--rf-near)' : 'var(--rf-near2)'} />
+            ))}
+            <circle cx={f(topX - 2)} cy={f(topY + 4)} r="2.6" fill="var(--rf-trunk)" />
+            <circle cx={f(topX + 3)} cy={f(topY + 5)} r="2.4" fill="var(--rf-trunk)" />
+          </g>
+        );
+      })
+    }
+    {
+      ferns.map((n) => (
+        // Position on the outer group; the CSS sway (a transform) goes on the inner one so it doesn't replace it.
+        <g transform={`translate(${f(n.x)} ${GROUND + 2}) scale(${f(n.s)})`}>
+          <g class="rf__sway rf__sway--fern" style={`--d:${f(n.d)}s`}>
+            {[-62, -34, -10, 12, 36, 62].map((a, i) => (
+              <path d={LEAF} transform={`rotate(${a})`} fill={i % 2 ? 'var(--rf-near)' : 'var(--rf-near2)'} />
+            ))}
+          </g>
+        </g>
+      ))
+    }
+    {
+      vines.map((v) => (
+        <g>
+          <path d={`M${f(v.x)} 0 Q ${f(v.x + 10)} ${f(v.len / 2)} ${f(v.x)} ${f(v.len)}`} fill="none" stroke="var(--rf-near)" stroke-width="2" />
+          <path d={LEAF} transform={`translate(${f(v.x + 4)} ${f(v.len * 0.35)}) rotate(70) scale(.35)`} fill="var(--rf-near2)" />
+          <path d={LEAF} transform={`translate(${f(v.x + 3)} ${f(v.len * 0.7)}) rotate(-70) scale(.35)`} fill="var(--rf-near)" />
+          <circle cx={f(v.x)} cy={f(v.len)} r="3.5" fill="var(--rf-near2)" />
+        </g>
+      ))
+    }
+  </g>
+
+  <!-- foreground monstera leaves framing the corners -->
+  <g class="rf__layer" data-depth="1.15">
+    {
+      [
+        { x: -4, r: 28, flip: 1 },
+        { x: 404, r: -28, flip: -1 },
+      ].map((m) => (
+        <g transform={`translate(${m.x} 254) rotate(${m.r}) scale(${m.flip} 1)`}>
+          <g class="rf__sway rf__sway--palm">
+            <path d={MONSTERA} fill="var(--rf-near2)" />
+            <path d="M0 0 Q 2 -36 4 -74" fill="none" stroke="var(--rf-vein)" stroke-width="1.4" />
+            {[-58, -40, -22].map((y) => (
+              <path d={`M3 ${y} Q -10 ${y - 4} -22 ${y + 6}`} fill="none" stroke="var(--rf-vein)" stroke-width="1" />
+            ))}
+            {[-52, -34, -16].map((y) => (
+              <path d={`M3 ${y} Q 14 ${y - 4} 24 ${y + 6}`} fill="none" stroke="var(--rf-vein)" stroke-width="1" />
+            ))}
+          </g>
+        </g>
+      ))
+    }
+  </g>
+
+  <!-- wildlife: blue morpho butterflies and fireflies -->
+  {
+    butterflies.map((b) => (
+      <g transform={`translate(${f(b.x)} ${f(b.y)})`}>
+        <g class="rf__flutter" style={`--d:${f(b.d)}s`}>
+          <g class="rf__wings">
+            <ellipse cx="-3.2" cy="-1" rx="3.4" ry="4.2" fill="var(--rf-morpho)" />
+            <ellipse cx="3.2" cy="-1" rx="3.4" ry="4.2" fill="var(--rf-morpho)" />
+            <ellipse cx="-2.4" cy="3" rx="2.2" ry="2.6" fill="var(--rf-morpho)" />
+            <ellipse cx="2.4" cy="3" rx="2.2" ry="2.6" fill="var(--rf-morpho)" />
+            <rect x="-0.5" y="-3.5" width="1" height="8" rx=".5" fill="#1c2430" />
+          </g>
+        </g>
+      </g>
+    ))
+  }
+  <g class="rf__flies">
+    {flies.map((p) => <circle cx={f(p.x)} cy={f(p.y)} r="1.6" style={`--d:${f(p.d)}s`} />)}
+  </g>
+</svg>

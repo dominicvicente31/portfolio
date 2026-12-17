@@ -10,6 +10,7 @@ highlights:
   - Set up CI that runs 132 backend tests on every pull request.
   - A stricter prompt cut AI-invented claims from about 1 in 4 bullets to 0 of 111.
 stack: [React, FastAPI, Claude API, Playwright, GitHub Actions]
+commits: { mine: 47, total: 68, asOf: "Dec 2026" }
 links:
   - { label: GitHub ↗, href: "https://github.com/dominicvicente31/ResumeMaxxer", primary: true }
 ---

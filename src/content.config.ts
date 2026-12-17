@@ -14,6 +14,8 @@ const projects = defineCollection({
     summary: z.string(),
     highlights: z.array(z.string()).default([]),
     stack: z.array(z.string()).default([]),
+    // My commits vs. the repo total on the default branch (snapshot; update when the repo changes).
+    commits: z.object({ mine: z.number().int(), total: z.number().int(), asOf: z.string() }).optional(),
     links: z
       .array(z.object({ label: z.string(), href: z.string().url(), primary: z.boolean().default(false) }))
       .default([]),

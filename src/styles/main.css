@@ -404,6 +404,15 @@ html.is-locked, html:has(.lightbox[open]) { overflow: hidden; }
 .project__meta { font: 500 var(--fs-small)/1 var(--font-mono); }
 .project__links { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
 
+/* Commit share on a project card: "47 / 68 commits" + bar (fills on scroll in motion.ts) */
+.commits { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font: 500 var(--fs-small)/1 var(--font-mono); color: var(--muted); }
+.commits__count strong { font: 700 1.125rem/1 var(--font-display); color: var(--ink); }
+.commits__bar {
+  flex: 1 1 120px; max-width: 220px; height: 10px; border-radius: 999px; overflow: hidden;
+  border: 2px solid var(--pill-border); background: var(--surface-2);
+}
+.commits__bar i { display: block; height: 100%; width: var(--share); background: var(--btn-fill); transform-origin: left; }
+
 /* GitHub activity heatmap */
 .activity { --cell: 12px; --gap: 3px; margin-top: 24px; padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
 .activity__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
@@ -428,11 +437,60 @@ html.is-locked, html:has(.lightbox[open]) { overflow: hidden; }
 .activity__legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 14px; font: 500 .6875rem/1 var(--font-mono); color: var(--muted); }
 .activity__legend span { margin-inline: 4px; }
 
-/* Placeholder "mock UI" — swap for real screenshots or styled mockups */
-.mock { width: 80%; display: grid; gap: 10px; padding: 18px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--line); }
-.mock span { height: 12px; border-radius: 6px; background: var(--line); }
-.mock span:first-child { width: 40%; background: var(--accent); }
-.mock span:nth-child(3) { width: 70%; }
+/* Rainforest scene in project cards (components/RainforestScene.astro) */
+.project__media:has(.rf) { padding: 0; overflow: hidden; }
+.rf {
+  display: block; width: 100%; height: 100%;
+  --rf-sky1: #eef7e6; --rf-sky2: #cfe8c0; --rf-sun: #fff4c2;
+  --rf-far: #a6d494; --rf-mid: #4f9e45; --rf-mid2: #3a8735; --rf-near: #1f6b23; --rf-near2: #155417;
+  --rf-trunk: #6b4f32; --rf-water1: #8ccbb0; --rf-water2: #4f9c86; --rf-ripple: #eafaf2; --rf-fly: #d8f25c;
+  --rf-hi: #7cc56a; --rf-shade: #2f6f2b; --rf-bark: #4e3922; --rf-bush: #2e7d32; --rf-cliff: #7d8f72;
+  --rf-fall1: #f2fbff; --rf-fall2: #b9e1ee; --rf-ray: #ffffff; --rf-pad: #3f8f3a; --rf-lotus: #ff8fb8;
+  --rf-rock: #8a9a84; --rf-reed: #567034; --rf-cattail: #7a5534; --rf-vein: #3f9a45; --rf-morpho: #2a7fff; --rf-bird: #2b3a2b;
+}
+@media (prefers-color-scheme: dark) {
+  .rf {
+    --rf-sky1: #0c1a10; --rf-sky2: #16351b; --rf-sun: #e6f0cf;
+    --rf-far: #1d4321; --rf-mid: #2b6a2d; --rf-mid2: #225a25; --rf-near: #143c17; --rf-near2: #0f3012;
+    --rf-trunk: #3d2c1d; --rf-water1: #1b4a3d; --rf-water2: #10322a; --rf-ripple: #6fbf9a; --rf-fly: #e6ff7a;
+    --rf-hi: #3c8439; --rf-shade: #133616; --rf-bark: #2a1f14; --rf-bush: #1b4a1e; --rf-cliff: #26352a;
+    --rf-fall1: #a9d2df; --rf-fall2: #4f7f8f; --rf-ray: #d9ffcf; --rf-pad: #2a5f2b; --rf-lotus: #d46b94;
+    --rf-rock: #2e3a2c; --rf-reed: #33441f; --rf-cattail: #4a3524; --rf-vein: #2a6a2c; --rf-morpho: #4f9bff; --rf-bird: #c8d6c0;
+  }
+}
+.rf__sun { fill: var(--rf-sun); opacity: .9; }
+.rf__mist { fill: #fff; opacity: .35; animation: rf-mist 18s ease-in-out infinite alternate; }
+.rf__mist--low { opacity: .25; animation-duration: 24s; animation-direction: alternate-reverse; }
+@media (prefers-color-scheme: dark) { .rf__mist { opacity: .08; } }
+.rf__sway { transform-box: fill-box; transform-origin: 50% 100%; animation: rf-sway 5s ease-in-out infinite alternate; animation-delay: calc(var(--d, 0s) * -1); }
+.rf__sway--palm { animation-duration: 4s; }
+.rf__sway--fern { animation-duration: 3s; }
+.rf__ripples ellipse { transform-box: fill-box; transform-origin: center; animation: rf-ripple 3.2s ease-out infinite; animation-delay: var(--d, 0s); }
+.rf__flies circle { fill: var(--rf-fly); animation: rf-fly 2.6s ease-in-out infinite; animation-delay: calc(var(--d, 0s) * -1); }
+.rf__fall line { stroke-dasharray: 6 10; animation: rf-fall .9s linear infinite; animation-delay: calc(var(--d, 0s) * -1); opacity: .85; }
+.rf__foam { opacity: .7; transform-box: fill-box; transform-origin: center; animation: rf-foam 1.6s ease-in-out infinite alternate; }
+.rf__rays polygon { opacity: .5; animation: rf-ray 7s ease-in-out infinite alternate; animation-delay: calc(var(--d, 0s) * -1); }
+@media (prefers-color-scheme: dark) { .rf__rays { opacity: .22; } } /* group opacity: the per-beam animation still breathes */
+.rf__shimmer line { opacity: 0; animation: rf-shimmer 3.4s ease-in-out infinite; animation-delay: calc(var(--d, 0s) * -1); }
+.rf__glide { animation: rf-glide 28s linear infinite; animation-delay: calc(var(--d, 0s) * -1); }
+.rf__flap { transform-box: fill-box; transform-origin: center; animation: rf-flap .5s ease-in-out infinite alternate; }
+.rf__flutter { animation: rf-flutter 10s ease-in-out infinite; animation-delay: calc(var(--d, 0s) * -1); }
+.rf__wings { transform-box: fill-box; transform-origin: center; animation: rf-wings .22s ease-in-out infinite alternate; }
+@keyframes rf-fall { to { stroke-dashoffset: -32; } }
+@keyframes rf-foam { from { transform: scaleX(.85); } to { transform: scaleX(1.15); } }
+@keyframes rf-ray { from { opacity: .25; } to { opacity: .6; } }
+@keyframes rf-shimmer { 0%, 100% { opacity: 0; } 50% { opacity: .8; } }
+@keyframes rf-glide { from { transform: translateX(-40px); } to { transform: translateX(460px); } }
+@keyframes rf-flap { from { transform: scaleY(1); } to { transform: scaleY(.45); } }
+@keyframes rf-flutter {
+  0%, 100% { transform: translate(0, 0); } 25% { transform: translate(34px, -16px); }
+  50% { transform: translate(62px, 2px); } 75% { transform: translate(24px, 14px); }
+}
+@keyframes rf-wings { from { transform: scaleX(1); } to { transform: scaleX(.25); } }
+@keyframes rf-sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+@keyframes rf-mist { from { transform: translateX(-40px); } to { transform: translateX(60px); } }
+@keyframes rf-ripple { from { transform: scale(.3); opacity: .9; } to { transform: scale(2.4); opacity: 0; } }
+@keyframes rf-fly { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
 
 /* ───────── 03 · Experience ───────── */
 .timeline { border-left: 1px solid var(--line); margin-left: 6px; }

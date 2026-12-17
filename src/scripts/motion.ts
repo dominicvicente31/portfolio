@@ -133,15 +133,26 @@ function init() {
     });
   });
 
-  // Project mockups drift slightly against the scroll for depth.
-  gsap.utils.toArray<HTMLElement>('.project__media .mock').forEach((mock) => {
+  // Commit-share bars fill from empty when their card comes into view.
+  gsap.utils.toArray<HTMLElement>('.commits__bar i').forEach((bar) => {
+    gsap.from(bar, {
+      scaleX: 0,
+      duration: 1.2,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: bar, start: 'top 85%', once: true },
+    });
+  });
+
+  // Rainforest scenes: each layer drifts at its own speed (data-depth) for parallax depth.
+  gsap.utils.toArray<SVGGElement>('.rf__layer').forEach((layer) => {
+    const depth = Number(layer.dataset.depth) || 0.5;
     gsap.fromTo(
-      mock,
-      { y: 30 },
+      layer,
+      { y: 14 * depth },
       {
-        y: -30,
+        y: -14 * depth,
         ease: 'none',
-        scrollTrigger: { trigger: mock.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
+        scrollTrigger: { trigger: layer.closest('.project__media'), start: 'top bottom', end: 'bottom top', scrub: true },
       },
     );
   });
