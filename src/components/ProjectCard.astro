@@ -1,21 +1,36 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import RainforestScene from './RainforestScene.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
 }
-const { title, featured, meta, summary, highlights, stack, links } = Astro.props.project.data;
+const { title, order, featured, meta, summary, highlights, stack, links, commits } = Astro.props.project.data;
+const share = commits ? Math.round((commits.mine / commits.total) * 100) : 0;
 ---
 
 <article class:list={['project', 'reveal', { 'project--featured': featured }]} data-tilt>
   <div class="project__media" aria-hidden="true">
-    <!-- TODO(asset): screenshot of the project -->
-    <div class="mock"><span></span><span></span>{featured && <span></span>}</div>
+    <!-- TODO(asset): swap for a screenshot or live demo of the project -->
+    <RainforestScene seed={order} />
   </div>
   <div class="project__body">
     <p class="project__meta">{meta}</p>
     <h3>{title}</h3>
     <p>{summary}</p>
+    {
+      commits && (
+        <div class="commits" title={`Commits I authored out of the repository's total, as of ${commits.asOf}`}>
+          <span class="commits__count">
+            <strong>{commits.mine}</strong> / {commits.total} commits
+          </span>
+          <span class="commits__bar" role="img" aria-label={`${share}% of commits authored by me`}>
+            <i style={`--share:${share}%`}></i>
+          </span>
+          <span class="commits__share">{share}% mine</span>
+        </div>
+      )
+    }
     {highlights.length > 0 && <ul class="ticks">{highlights.map((h) => <li>{h}</li>)}</ul>}
     {stack.length > 0 && <ul class="chips chips--sm">{stack.map((s) => <li>{s}</li>)}</ul>}
     <div class="project__links">
