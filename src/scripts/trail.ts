@@ -1,7 +1,6 @@
 // Water ripples in the background. Every 0.8–1.4s a small, faint ripple forms at a
-// random spot, like drops on a still pond. Each click (or tap) sends soft green rings
-// out from the pointer until they reach the farthest corner of the viewport, carrying
-// twinkling dust with them. Everything fades slowly and nothing persists.
+// random spot, like drops on a still pond, and the frog's leaps make splashes. Rings
+// carry twinkling dust outward. Everything fades slowly and nothing persists.
 // Off when the visitor prefers reduced motion.
 const canvas = document.querySelector<HTMLCanvasElement>('.trail');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -139,41 +138,6 @@ if (canvas && !reducedMotion) {
     running = true;
     requestAnimationFrame(frame);
   }
-
-  // Click / tap: a full ripple that reaches every edge of the screen. Rate-limited so it
-  // stays special: mouse clicks at most every 250ms, touch at most once per second, and never
-  // more than 4 click ripples alive at once.
-  const CLICK_LIFE = 4200;
-  const MAX_CLICK_RIPPLES = 4;
-  let clicks: number[] = [];
-  const splashAt = (x: number, y: number, cooldown: number) => {
-    const now = performance.now();
-    clicks = clicks.filter((t) => now - t < CLICK_LIFE);
-    if (clicks.length >= MAX_CLICK_RIPPLES || (clicks.length && now - clicks[clicks.length - 1] < cooldown)) return;
-    clicks.push(now);
-    const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    ripple(x, y, reach, 1, 3, 90, CLICK_LIFE);
-  };
-
-  // Mouse: ripple as soon as the button goes down.
-  addEventListener(
-    'pointerdown',
-    (e) => {
-      if (e.pointerType === 'mouse') splashAt(e.clientX, e.clientY, 250);
-    },
-    { passive: true },
-  );
-  // Touch / pen: only on a real tap. `click` doesn't fire when a touch turns into a scroll
-  // or swipe, so scrolling the page no longer sets off ripples.
-  addEventListener(
-    'click',
-    (e) => {
-      const type = (e as PointerEvent).pointerType;
-      if (e.detail === 0 || !type || type === 'mouse') return; // keyboard-activated or mouse (handled above)
-      splashAt(e.clientX, e.clientY, 1000);
-    },
-    { passive: true },
-  );
 
   // Splashes from other scripts (the frog): detail = { x, y, reach } in viewport coords.
   addEventListener('water:splash', (e) => {

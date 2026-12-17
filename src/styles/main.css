@@ -187,6 +187,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .about__block { margin-top: 16px; padding-top: 24px; border-top: 1px solid var(--line); }
 .about__block h3 { margin-bottom: 14px; }
 .about__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+/* "Outside of code": name + one line of detail, stacked in a single column */
+.interests { display: grid; gap: 18px; }
+.interests li { display: flex; flex-direction: column; gap: 4px; }
+.interests strong { font-weight: 600; }
+.interests span { color: var(--muted); font-size: .9375rem; line-height: 1.5; }
 .nav__links { display: flex; gap: 4px; }
 .nav__links a {
   display: block; padding: 8px 14px; border-radius: 999px;
@@ -501,6 +506,12 @@ html.is-locked, html:has(.lightbox[open]) { overflow: hidden; }
 }
 .job__when { font: 500 var(--fs-small)/1.6 var(--font-body); color: var(--muted); position: sticky; top: 96px; align-self: start; }
 .job h3 span { color: var(--muted); font-weight: 500; }
+/* Organization logo: plain, small and consistent in height, beside the role.
+   In dark mode logos become light silhouettes so dark wordmarks stay readable. */
+.job__head { display: flex; align-items: center; gap: 14px; }
+.job__logo { flex: none; display: flex; align-items: center; width: 96px; height: 30px; }
+.job__logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+@media (prefers-color-scheme: dark) { .job__logo img { filter: brightness(0) invert(.92); } }
 .job ul { margin-top: 12px; display: grid; gap: 8px; color: var(--muted); }
 .job ul li { position: relative; padding-left: 16px; }
 .job ul li::before { content: ""; position: absolute; left: 2px; top: .65em; width: 5px; height: 5px; border-radius: 50%; background: var(--pill-border); }

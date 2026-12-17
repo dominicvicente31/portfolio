@@ -18,6 +18,12 @@ export const about = {
     'Going to SDSU AI Club meetings and workshops.',
     'Looking for a summer 2027 software engineering or ML/AI internship.',
   ],
-  // TODO(content): hobbies and interests, e.g. ['Hiking', 'Photography']. The block is hidden while empty.
-  interests: [] as string[],
+  // Shown as "Outside of code" in the About panel; the block is hidden while empty.
+  interests: [
+    { name: 'Climbing', detail: "Climbing for almost a year, mostly indoors. I'm sending V4–V5." },
+    { name: 'Snowboarding', detail: 'Riding for over 10 years. I used to compete.' },
+    { name: 'TV shows', detail: 'My favorites are Dexter, The Simpsons, and Better Call Saul.' },
+    { name: 'Anime', detail: 'My favorites are Code Geass, Neon Genesis Evangelion, and Mushoku Tensei.' },
+    { name: 'Movies', detail: 'My favorite movie of all time is Baby Driver.' },
+  ],
 };

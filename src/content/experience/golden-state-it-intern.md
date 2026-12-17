@@ -4,6 +4,7 @@ org: Golden State Medical Supply
 when: Jun – Aug 2026
 location: Camarillo, CA
 order: 2
+logo: gsms.png
 bullets:
   - "Resolved 15+ hardware, software, and network support tickets per month through the IT helpdesk."
   - "Prioritized tickets by urgency and escalated complex cases to IT staff."
