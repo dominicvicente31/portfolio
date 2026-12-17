@@ -44,7 +44,7 @@ export const coursework = [
 export const direction = [
   { when: 'Now', title: 'Software engineering', text: 'Full-stack fundamentals, APIs, testing, and shipping working tools.' },
   {
-    when: 'Now → 2027',
+    when: 'Now to 2027',
     title: 'Machine learning & AI',
     text: 'Computer vision, RAG, and LLM apps, backed by AI and probability coursework.',
   },

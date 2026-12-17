@@ -31,7 +31,13 @@ const canopy = Array.from({ length: 10 }, (_, i) => ({
   ry: between(26, 40),
 }));
 const fall = { x: between(150, 240), top: between(96, 116) };
-const emergents = [between(40, 130), between(270, 360)].map((x) => ({ x, h: between(140, 172), d: between(0, 4) }));
+const emergents = [between(40, 130), between(270, 360)].map((x) => ({
+  x,
+  h: between(140, 172),
+  d: between(0, 4),
+  // Vines hang from the underside of this tree's canopy (so they stay attached at any panel size).
+  vines: [between(-38, -12), between(12, 38)].map((dx) => ({ dx, len: between(28, 58) })),
+}));
 const rounds = Array.from({ length: 5 }, (_, i) => ({ x: 24 + i * 88 + between(-18, 18), h: between(64, 100), s: between(0.85, 1.15), d: between(0, 4) }));
 const bushes = Array.from({ length: 6 }, (_, i) => ({ x: 14 + i * 72 + between(-14, 14), s: between(0.8, 1.2), d: between(0, 4) }));
 const palms = [between(18, 90), between(170, 235), between(312, 384)].map((x) => ({
@@ -41,12 +47,15 @@ const palms = [between(18, 90), between(170, 235), between(312, 384)].map((x) =>
   d: between(0, 4),
 }));
 const ferns = Array.from({ length: 8 }, (_, i) => ({ x: i * 54 + between(0, 26), s: between(0.7, 1.2), d: between(0, 4) }));
-const vines = Array.from({ length: 3 }, () => ({ x: between(20, 380), len: between(36, 70) }));
 const reeds = Array.from({ length: 2 }, () => ({ x: between(40, 360), n: 4 }));
 const pads = Array.from({ length: 3 }, () => ({ x: between(30, 370), y: between(224, 242), r: between(7, 11) }));
 const rocks = Array.from({ length: 3 }, () => ({ x: between(20, 380), rx: between(8, 14) }));
 const flies = Array.from({ length: 9 }, () => ({ x: between(16, 384), y: between(70, 196), d: between(0, 4) }));
 const butterflies = Array.from({ length: 2 }, () => ({ x: between(40, 320), y: between(90, 170), d: between(0, 9) }));
+// The scene is drawn whole (preserveAspectRatio meet); the backdrop extends past the
+// viewBox by EXT so taller or wider panels fill with sky, canopy and water instead of cropping.
+const EXT = 400;
+const clouds = Array.from({ length: 5 }, (_, i) => ({ x: -60 + i * 110 + between(-30, 30), y: between(-170, 10), s: between(0.7, 1.3), d: between(0, 40) }));
 const birds = Array.from({ length: 2 }, (_, i) => ({ y: between(26, 60), s: between(0.8, 1.1), d: between(0, 26) + i * 5 }));
 
 const FLOWERS = ['#e8455a', '#ff9f40', '#ff7fb0', '#f25f8a'];
@@ -56,7 +65,7 @@ const MONSTERA = 'M0 0 C -34 -8 -54 -46 -24 -74 C -8 -88 20 -84 30 -64 C 48 -34 
 const PAD = (r: number) => `M0 0 L ${f(r)} -2 A ${f(r)} ${f(r * 0.45)} 0 1 1 ${f(r)} 2 Z`;
 ---
 
-<svg class="rf" viewBox="0 0 400 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<svg class="rf" viewBox="0 0 400 250" preserveAspectRatio="xMidYMax meet" overflow="hidden" aria-hidden="true">
   <defs>
     <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="var(--rf-sky1)" />
@@ -74,13 +83,27 @@ const PAD = (r: number) => `M0 0 L ${f(r)} -2 A ${f(r)} ${f(r * 0.45)} 0 1 1 ${f
       <stop offset="0" stop-color="var(--rf-ray)" stop-opacity=".55" />
       <stop offset="1" stop-color="var(--rf-ray)" stop-opacity="0" />
     </linearGradient>
+    <filter id={`${id}-soft`} x="-50%" y="-100%" width="200%" height="300%">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
     <filter id={`${id}-blur`} x="-20%" y="-200%" width="140%" height="500%">
       <feGaussianBlur stdDeviation="7" />
     </filter>
   </defs>
 
   <!-- sky -->
-  <rect width="400" height="250" fill={`url(#${id}-sky)`} />
+  <rect x={-EXT} y={-EXT} width={400 + EXT * 2} height={250 + EXT} fill={`url(#${id}-sky)`} />
+  {
+    clouds.map((c) => (
+      <g transform={`translate(${f(c.x)} ${f(c.y)}) scale(${f(c.s)})`}>
+        <g class="rf__cloud" style={`--d:${f(c.d)}s`} filter={`url(#${id}-soft)`}>
+          <ellipse cx="0" cy="0" rx="34" ry="11" />
+          <ellipse cx="-14" cy="-6" rx="16" ry="10" />
+          <ellipse cx="10" cy="-8" rx="20" ry="13" />
+        </g>
+      </g>
+    ))
+  }
   <circle class="rf__sun" cx={f(sunX)} cy="56" r="24" />
   {
     birds.map((b) => (
@@ -95,7 +118,7 @@ const PAD = (r: number) => `M0 0 L ${f(r)} -2 A ${f(r)} ${f(r * 0.45)} 0 1 1 ${f
   <!-- far canopy -->
   <g class="rf__layer" data-depth="0.25">
     {canopy.map((c) => <ellipse cx={f(c.cx)} cy={f(c.cy)} rx={f(c.rx)} ry={f(c.ry)} fill="var(--rf-far)" />)}
-    <rect y="150" width="400" height="70" fill="var(--rf-far)" />
+    <rect x={-EXT} y="150" width={400 + EXT * 2} height="70" fill="var(--rf-far)" />
   </g>
 
   <!-- waterfall over a mossy cliff -->
@@ -118,7 +141,12 @@ const PAD = (r: number) => `M0 0 L ${f(r)} -2 A ${f(r)} ${f(r * 0.45)} 0 1 1 ${f
   <g class="rf__rays">
     {[0, 1, 2].map((i) => (
       <polygon
-        points={`${f(sunX - 30 - i * 46)},0 ${f(sunX - 6 - i * 46)},0 ${f(sunX - 96 - i * 60)},${GROUND} ${f(sunX - 150 - i * 60)},${GROUND}`}
+        points={(() => {
+          // Edges run from (top x, 0) to (bottom x, GROUND); continue them up to y = -EXT.
+          const [a, b, c, d] = [sunX - 30 - i * 46, sunX - 6 - i * 46, sunX - 96 - i * 60, sunX - 150 - i * 60];
+          const up = (top: number, bottom: number) => top - ((bottom - top) / GROUND) * EXT;
+          return `${f(up(a, d))},${-EXT} ${f(up(b, c))},${-EXT} ${f(c)},${GROUND} ${f(d)},${GROUND}`;
+        })()}
         fill={`url(#${id}-ray)`}
         style={`--d:${i * 1.7}s`}
       />
@@ -141,6 +169,18 @@ const PAD = (r: number) => `M0 0 L ${f(r)} -2 A ${f(r)} ${f(r * 0.45)} 0 1 1 ${f
           <ellipse cx={f(t.x)} cy={f(GROUND - t.h)} rx="46" ry="14" fill="var(--rf-mid)" />
           <ellipse cx={f(t.x - 8)} cy={f(GROUND - t.h - 10)} rx="32" ry="12" fill="var(--rf-mid2)" />
           <ellipse cx={f(t.x - 16)} cy={f(GROUND - t.h - 14)} rx="14" ry="5" fill="var(--rf-hi)" />
+          {t.vines.map((v) => {
+            const x = t.x + v.dx;
+            const y = GROUND - t.h + 8;
+            return (
+              <g>
+                <path d={`M${f(x)} ${f(y)} Q ${f(x + 8)} ${f(y + v.len / 2)} ${f(x)} ${f(y + v.len)}`} fill="none" stroke="var(--rf-near)" stroke-width="1.6" />
+                <path d={LEAF} transform={`translate(${f(x + 3)} ${f(y + v.len * 0.4)}) rotate(70) scale(.3)`} fill="var(--rf-near2)" />
+                <path d={LEAF} transform={`translate(${f(x + 2)} ${f(y + v.len * 0.75)}) rotate(-70) scale(.3)`} fill="var(--rf-near)" />
+                <circle cx={f(x)} cy={f(y + v.len)} r="2.6" fill="var(--rf-near2)" />
+              </g>
+            );
+          })}
         </g>
       ))
     }
@@ -182,7 +222,7 @@ const PAD = (r: number) => `M0 0 L ${f(r)} -2 A ${f(r)} ${f(r * 0.45)} 0 1 1 ${f
   <ellipse class="rf__mist rf__mist--low" cx="300" cy="196" rx="160" ry="12" filter={`url(#${id}-blur)`} />
 
   <!-- pond: shimmer, ripples, lily pads with a lotus, and shoreline rocks -->
-  <rect y={GROUND} width="400" height={250 - GROUND} fill={`url(#${id}-water)`} />
+  <rect x={-EXT} y={GROUND} width={400 + EXT * 2} height={250 - GROUND} fill={`url(#${id}-water)`} />
   <g class="rf__shimmer" stroke="var(--rf-ripple)" stroke-width="1" stroke-linecap="round">
     {[0, 1, 2, 3, 4].map((i) => {
       const x = between(10, 370);
@@ -211,7 +251,7 @@ const PAD = (r: number) => `M0 0 L ${f(r)} -2 A ${f(r)} ${f(r * 0.45)} 0 1 1 ${f
   }
   {rocks.map((r) => <ellipse cx={f(r.x)} cy={GROUND + 1} rx={f(r.rx)} ry={f(r.rx * 0.45)} fill="var(--rf-rock)" />)}
 
-  <!-- near: reeds, palms, ferns and hanging vines -->
+  <!-- near: reeds, palms and ferns -->
   <g class="rf__layer" data-depth="0.9">
     {
       reeds.map((r) => (
@@ -255,16 +295,6 @@ const PAD = (r: number) => `M0 0 L ${f(r)} -2 A ${f(r)} ${f(r * 0.45)} 0 1 1 ${f
               <path d={LEAF} transform={`rotate(${a})`} fill={i % 2 ? 'var(--rf-near)' : 'var(--rf-near2)'} />
             ))}
           </g>
-        </g>
-      ))
-    }
-    {
-      vines.map((v) => (
-        <g>
-          <path d={`M${f(v.x)} 0 Q ${f(v.x + 10)} ${f(v.len / 2)} ${f(v.x)} ${f(v.len)}`} fill="none" stroke="var(--rf-near)" stroke-width="2" />
-          <path d={LEAF} transform={`translate(${f(v.x + 4)} ${f(v.len * 0.35)}) rotate(70) scale(.35)`} fill="var(--rf-near2)" />
-          <path d={LEAF} transform={`translate(${f(v.x + 3)} ${f(v.len * 0.7)}) rotate(-70) scale(.35)`} fill="var(--rf-near)" />
-          <circle cx={f(v.x)} cy={f(v.len)} r="3.5" fill="var(--rf-near2)" />
         </g>
       ))
     }

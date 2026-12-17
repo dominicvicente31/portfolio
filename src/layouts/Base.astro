@@ -1,8 +1,6 @@
 ---
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/inter';
-import '@fontsource-variable/jetbrains-mono';
 import 'lenis/dist/lenis.css';
+import satoshi from '../assets/fonts/Satoshi-Variable.woff2?url';
 import '../styles/tokens.css';
 import '../styles/main.css';
 import Nav from '../components/Nav.astro';
@@ -33,6 +31,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#fafaf8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={satoshi} as="font" type="font/woff2" crossorigin />
+    <meta name="color-scheme" content="light dark" />
 
     <!--
       Opt into motion before first paint (prevents a flash of un-animated content).

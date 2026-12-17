@@ -75,7 +75,7 @@ document.querySelectorAll<HTMLFormElement>('[data-mail]').forEach((form) => {
       const body = `${data.message.trim()}\n\n— ${from.name} (${from.email})`;
       const href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       setStatus("Couldn't send right now. ", 'error');
-      status.append(Object.assign(document.createElement('a'), { href, textContent: 'Open it in your email app instead →' }));
+      status.append(Object.assign(document.createElement('a'), { href, textContent: 'Open it in your email app instead.' }));
     } finally {
       send.disabled = false;
     }

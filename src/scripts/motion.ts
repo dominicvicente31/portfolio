@@ -99,21 +99,6 @@ function init() {
       }),
   });
 
-  // Section index numbers count up from 00 as their heading enters.
-  gsap.utils.toArray<HTMLElement>('.section__index').forEach((el) => {
-    const end = Number(el.textContent);
-    const counter = { n: 0 };
-    el.textContent = '00';
-    gsap.to(counter, {
-      n: end,
-      duration: 0.8,
-      ease: 'power2.out',
-      snap: { n: 1 },
-      onUpdate: () => (el.textContent = String(counter.n).padStart(2, '0')),
-      scrollTrigger: { trigger: el, start: 'top 85%', once: true },
-    });
-  });
-
   // Experience: the accent line draws down the timeline, lighting each dot it passes.
   gsap.fromTo(
     '.timeline',
