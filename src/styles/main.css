@@ -97,7 +97,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .nav__center { grid-column: 2; }
 .nav__right { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 8px; }
 .nav__cta {
-  display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 999px;
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; white-space: nowrap;
   font: 600 .875rem/1 var(--font-body); text-decoration: none;
 }
 
@@ -113,7 +113,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* "About me" trigger in the nav */
 .nav__about {
-  display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 4px 16px 4px 4px;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 16px 4px 4px; white-space: nowrap;
   border-radius: 999px; font: 600 .875rem/1 var(--font-body); cursor: pointer;
 }
 .nav__about .avatar { position: relative; }
@@ -204,7 +204,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    hovered link, or rests on the section in view (positioned by scripts/ui.ts). */
 @media (min-width: 601px) {
   .nav__links {
-    position: relative; height: 48px; align-items: center; gap: 0; padding: 0 4px;
+    position: relative; min-height: 48px; align-items: center; gap: 0; padding: 0 4px;
     border-radius: 999px; background: var(--surface-2);
     border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink);
   }
@@ -219,6 +219,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     border-radius: 999px; background: var(--ink); opacity: 0; pointer-events: none;
     transition: transform 500ms var(--spring), width 500ms var(--spring), opacity 250ms;
   }
+}
+
+/* Medium widths, including desktop at ~150–200% browser zoom: drop the "About me" label
+   so the centered bar and the right-hand buttons keep their room. */
+@media (max-width: 900px) {
+  .nav__about { padding: 4px; }
+  .nav__about-label { display: none; }
+  .nav__links a, .nav__links a:hover, .nav__links a.is-active { padding: 0 12px; }
 }
 
 /* Mobile menu: the link list becomes a panel that wipes down under the bar.
@@ -553,8 +561,6 @@ html.lenis { scroll-behavior: auto; } /* Lenis does the smoothing */
   .about__photo .avatar__initials { font-size: 2.75rem; }
 }
 @media (max-width: 600px) {
-  .nav__about { padding: 3px; }
-  .nav__about-label { display: none; }
   .about__side { flex-direction: column; align-items: flex-start; }
   .mail { padding: 20px; }
   .mail__row { grid-template-columns: 1fr; }

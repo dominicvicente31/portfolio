@@ -1,0 +1,21 @@
+Copyright (c) 2026 Dominic Vicente. All rights reserved.
+
+This repository contains the source code and content of Dominic Vicente's personal
+portfolio website, including its design, code, text, resume, and images.
+
+No license is granted to copy, modify, distribute, publish, or create derivative works
+from any part of this repository without prior written permission from the copyright
+holder. You may view the source for reference.
+
+Because this repository is public on GitHub, GitHub's Terms of Service let other GitHub
+users view and fork it within GitHub. That permission does not extend to any other use.
+
+Third-party components keep their own licenses and are not covered by this notice:
+
+- Astro, Lenis, and the Fontsource packages (Bricolage Grotesque, Inter, JetBrains Mono)
+  are distributed under their respective open-source licenses (MIT / SIL Open Font License).
+- GSAP is used under the GSAP Standard License.
+- The San Diego State University logo is a trademark of San Diego State University.
+- The LinkedIn and GitHub logos are trademarks of their respective owners.
+
+For permission requests, contact dominicvicente31@gmail.com.
