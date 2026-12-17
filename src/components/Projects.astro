@@ -8,7 +8,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 ---
 
 <section id="projects" class="section">
-  <SectionHead index="02" title="Work I'm proud of." />
+  <SectionHead title="Selected work" />
   <div class="projects">
     {projects.map((project) => <ProjectCard project={project} />)}
   </div>

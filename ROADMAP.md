@@ -13,7 +13,7 @@ Inspired by [deckerj.com](https://www.deckerj.com/) for its feel, not its conten
 |---|---|---|
 | Text-first hero | Big 2-line statement + one sub-line, lots of whitespace | `.hero__title` at `--fs-hero`, max 14ch wide |
 | Quiet palette, one loud accent | Warm off-white, near-black ink, one brand blue | `src/styles/tokens.css`. Accent is ForestGreen `#228B22` |
-| Type pairing | Grotesque display + Inter body + mono labels | Bricolage Grotesque / Inter / JetBrains Mono, self-hosted via Fontsource |
+| Typography | Grotesque display + body | One family: Satoshi (self-hosted variable font), sentence-case labels |
 | Mock UI over screenshots | Projects shown as styled cards that look like product UI | `.mock` placeholder in project cards |
 | Static output | One static HTML file, vanilla JS | Astro builds to static HTML, so it deploys anywhere |
 | Motion with restraint | Spring easing, reveal-on-scroll, `prefers-reduced-motion` respected | `--ease` / `--spring`, `.reveal`, reduced-motion block |
@@ -42,7 +42,7 @@ public/            Dominic-Vicente-Resume.pdf · favicon.svg
 | Smooth scroll | Lenis `1.3.29` |
 | Scroll-linked animation | GSAP `3.15.1` + ScrollTrigger |
 | Line/word text reveals | GSAP SplitText |
-| Fonts | `@fontsource-variable/*` (self-hosted woff2) |
+| Fonts | Satoshi variable woff2 in `src/assets/fonts` |
 | Images | `astro:assets` (auto WebP + `srcset`) |
 | Contact form | FormSubmit (no account), `mailto:` fallback |
 | GitHub graph | `github-contributions-api.jogruber.de` (public, CORS) |

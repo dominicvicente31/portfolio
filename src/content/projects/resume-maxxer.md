@@ -12,5 +12,5 @@ highlights:
 stack: [React, FastAPI, Claude API, Playwright, GitHub Actions]
 commits: { mine: 47, total: 68, asOf: "Dec 2026" }
 links:
-  - { label: GitHub ↗, href: "https://github.com/dominicvicente31/ResumeMaxxer", primary: true }
+  - { label: GitHub, href: "https://github.com/dominicvicente31/ResumeMaxxer", primary: true }
 ---

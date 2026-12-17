@@ -34,7 +34,7 @@ document.querySelectorAll<HTMLElement>('[data-gh-user]').forEach(async (box) => 
     const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     const monthFmt = new Intl.DateTimeFormat('en-US', { month: 'short' });
 
-    // Pad the first column so rows line up with Sunday → Saturday, like GitHub.
+    // Pad the first column so rows line up with Sunday Saturday, like GitHub.
     const lead = day(contributions[0].date).getDay();
     const cells: string[] = Array.from({ length: lead }, () => '<i class="is-pad"></i>');
     let lastMonth = -1;
@@ -56,7 +56,7 @@ document.querySelectorAll<HTMLElement>('[data-gh-user]').forEach(async (box) => 
     const scroller = box.querySelector<HTMLElement>('.activity__scroll')!;
     scroller.scrollLeft = scroller.scrollWidth;
   } catch {
-    total.innerHTML = `Couldn't load live activity right now. <a href="https://github.com/${user}" target="_blank" rel="noopener">View it on GitHub ↗</a>`;
+    total.innerHTML = `Couldn't load live activity right now. <a href="https://github.com/${user}" target="_blank" rel="noopener">View it on GitHub</a>`;
     grid.remove();
     months.remove();
   }

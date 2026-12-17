@@ -32,7 +32,7 @@ const share = commits ? Math.round((commits.mine / commits.total) * 100) : 0;
       )
     }
     {highlights.length > 0 && <ul class="ticks">{highlights.map((h) => <li>{h}</li>)}</ul>}
-    {stack.length > 0 && <ul class="chips chips--sm">{stack.map((s) => <li>{s}</li>)}</ul>}
+    {stack.length > 0 && <ul class="inline-list">{stack.map((s) => <li>{s}</li>)}</ul>}
     <div class="project__links">
       {
         links.map((l) => (

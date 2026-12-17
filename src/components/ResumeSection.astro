@@ -7,7 +7,7 @@ import { summary, education, strengths, skills, certifications, coursework, dire
 ---
 
 <section id="resume" class="section">
-  <SectionHead index="01" title="Practical AI, built by someone who wants to ship it." />
+  <SectionHead title="Resume" />
 
   <div class="resume">
     <div class="resume__col">
@@ -38,7 +38,7 @@ import { summary, education, strengths, skills, certifications, coursework, dire
           skills.map((s) => (
             <div class="skillset">
               <h4>{s.group}</h4>
-              <ul class="chips chips--sm">{s.items.map((item) => <li>{item}</li>)}</ul>
+              <ul class="inline-list">{s.items.map((item) => <li>{item}</li>)}</ul>
             </div>
           ))
         }

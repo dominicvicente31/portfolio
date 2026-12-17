@@ -12,8 +12,9 @@ users view and fork it within GitHub. That permission does not extend to any oth
 
 Third-party components keep their own licenses and are not covered by this notice:
 
-- Astro, Lenis, and the Fontsource packages (Bricolage Grotesque, Inter, JetBrains Mono)
-  are distributed under their respective open-source licenses (MIT / SIL Open Font License).
+- Astro and Lenis are distributed under the MIT License.
+- The Satoshi typeface is by the Indian Type Foundry, distributed by Fontshare under the
+  ITF Free Font License.
 - GSAP is used under the GSAP Standard License.
 - The San Diego State University logo is a trademark of San Diego State University.
 - The LinkedIn and GitHub logos are trademarks of their respective owners.

@@ -1,12 +1,10 @@
 ---
 interface Props {
-  index: string;
   title: string;
 }
-const { index, title } = Astro.props;
+const { title } = Astro.props;
 ---
 
 <header class="section__head">
-  <span class="section__index">{index}</span>
   <h2>{title}</h2>
 </header>

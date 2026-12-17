@@ -9,7 +9,7 @@ export const about = {
   facts: [
     { label: 'Based in', value: 'San Diego, CA' },
     { label: 'Studying', value: 'Computer science at SDSU, Class of 2028' },
-    { label: 'Focus', value: 'Applied AI → computational biology' },
+    { label: 'Focus', value: 'Applied AI and computational biology' },
     { label: 'Looking for', value: 'Summer 2027 SWE and ML/AI internships' },
   ],
   now: [

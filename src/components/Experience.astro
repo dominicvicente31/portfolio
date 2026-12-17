@@ -6,7 +6,7 @@ const entries = (await getCollection('experience')).sort((a, b) => a.data.order 
 ---
 
 <section id="experience" class="section">
-  <SectionHead index="03" title="Where I've worked." />
+  <SectionHead title="Experience" />
   <ol class="timeline">
     {
       entries.map(({ data }) => (
