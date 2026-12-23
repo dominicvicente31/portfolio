@@ -1,4 +1,4 @@
-// "About me" panel: a full-screen <dialog> that grows out of the nav avatar as a
+// "About me" panel: a full-screen <dialog> that grows out of the nav's "About me" button as a
 // circle (clip-path) and collapses back into it. Without motion it just opens/closes.
 import { gsap } from 'gsap';
 import { lockScroll, unlockScroll } from './scroll-lock';
@@ -11,7 +11,7 @@ if (trigger && panel) {
   const animate = () => document.documentElement.classList.contains('motion');
   let closing = false;
 
-  // Circle centred on the avatar, with a radius big enough to reach the farthest corner.
+  // Circle centred on the button, with a radius big enough to reach the farthest corner.
   const circle = () => {
     const r = trigger.getBoundingClientRect();
     const x = r.left + r.width / 2;

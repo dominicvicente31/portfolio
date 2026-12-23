@@ -1,7 +1,6 @@
 ---
-// Full-screen "About me" panel. Opened from the avatar in the nav; scripts/about.ts
-// grows it out of the avatar as an expanding circle and shrinks it back on close.
-import Avatar from './Avatar.astro';
+// Full-screen "About me" panel. Opened from the "About me" button in the nav; scripts/about.ts
+// grows it out of that button as an expanding circle and shrinks it back on close.
 import { about } from '../data/about';
 import { site } from '../data/site';
 ---
@@ -11,7 +10,6 @@ import { site } from '../data/site';
 
   <div class="about__inner">
     <aside class="about__side">
-      <div data-about-item><Avatar size={280} class="about__photo" /></div>
       <dl class="about__facts" data-about-item>
         {
           about.facts.map((f) => (

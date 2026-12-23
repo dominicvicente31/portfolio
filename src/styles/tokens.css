@@ -19,6 +19,7 @@
   --line: #e6e6e1;
   --accent: #228b22;        /* ForestGreen */
   --accent-ink: #ffffff;
+  --ripple: #2f7fd6;        /* water blue for the background ripples on the light canvas */
 
   /* Pill controls (buttons, nav, toggles): outline, hard shadow, primary fill */
   --pill-border: #d8d8d2;
@@ -39,7 +40,7 @@
 
   /* Space & shape */
   --gutter: clamp(16px, 4vw, 48px);
-  --max: 1160px;
+  --max: clamp(1160px, 80vw, 1520px); /* content column widens on big screens */
   --section-pad: clamp(96px, 14vh, 160px);
   --radius: 16px;
   --radius-sm: 10px;
@@ -63,6 +64,7 @@
     --line: #2a2a2d;
     --accent: #3cb43c;      /* lighter ForestGreen for contrast on dark */
     --accent-ink: #0f0f10;
+    --ripple: #3cb43c;      /* ripples stay green on dark */
     --pill-border: #3a3a3e;
     --pill-shadow: transparent;
     --btn-fill: #319a31;

@@ -1,6 +1,9 @@
 /* ───────── Base ───────── */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+/* Fluid base size: unchanged up to ~1440px wide, then grows smoothly (≈+10% at 1920, +19% at 2560)
+   so the whole rem-based layout keeps its proportions on large screens. Respects the visitor's
+   browser font size because it's expressed in rem. */
+html { scroll-behavior: smooth; scroll-padding-top: 80px; font-size: clamp(1rem, 0.35vw + 0.6875rem, 1.1875rem); }
 body {
   margin: 0;
   background: var(--bg);
@@ -68,7 +71,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 50% 100%;
   filter: drop-shadow(0 3px 2px rgb(0 0 0 / .18));
 }
-.frog__pupils, .frog__throat { transform-box: fill-box; }
+/* Idle blink and throat puff are pure CSS: each part scales around its own centre, so the
+   jump's squash/stretch/tilt (GSAP on the outer svg) can never knock them out of place. */
+.frog__pupils, .frog__throat { transform-box: fill-box; transform-origin: center; }
+.frog__pupils { animation: frog-blink 2.6s ease-in-out infinite; }
+.frog__throat { animation: frog-puff 4s ease-in-out 1.3s infinite; }
+@keyframes frog-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes frog-puff {
+  0%, 70%, 100% { opacity: 0; transform: scale(1); }
+  78% { opacity: 1; transform: scale(1.6); }
+  88% { opacity: 0; transform: scale(1); }
+}
 .frog__ribbit {
   position: absolute; left: 50%; bottom: 100%; translate: -50% 0; margin-bottom: 2px;
   padding: 4px 7px; border-radius: 8px; background: var(--ink); color: var(--bg);
@@ -98,25 +111,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font: 500 .9375rem/1 var(--font-body); text-decoration: none;
 }
 
-/* Avatar (photo or initials) */
-.avatar {
-  --size: 36px;
-  flex: none; display: grid; place-items: center; overflow: hidden;
-  width: var(--size); height: var(--size); border-radius: 50%;
-  background: var(--accent); color: var(--accent-ink);
-}
-.avatar img { width: 100%; height: 100%; object-fit: cover; }
-.avatar__initials { font: 800 calc(var(--size) * .36)/1 var(--font-display); letter-spacing: -0.02em; }
-
 /* "About me" trigger in the nav */
 .nav__about {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 16px 4px 4px; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; white-space: nowrap;
   border-radius: 999px; font: 500 .9375rem/1 var(--font-body); cursor: pointer;
 }
-.nav__about .avatar { position: relative; }
-.nav__about .avatar::after { /* "available" dot */
-  content: ""; position: absolute; right: 0; bottom: 0; width: 9px; height: 9px; border-radius: 50%;
-  background: #3cd03c; box-shadow: 0 0 0 2px var(--surface-2);
+.nav__about-dot { /* "available" dot */
+  flex: none; width: 8px; height: 8px; border-radius: 50%;
+  background: #3cd03c; box-shadow: 0 0 0 3px rgb(60 208 60 / .18);
 }
 
 /* Full-screen "About me" panel: floods the screen in forest green.
@@ -163,7 +165,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .about .btn { background: transparent; }
 .about .btn:hover { background: var(--surface); }
 .about .btn--primary, .about .btn--primary:hover { background: var(--btn-fill); }
-.about .avatar { background: var(--ink); color: var(--forest); box-shadow: 0 24px 48px -24px rgb(0 0 0 / .45); }
 .about__close {
   position: fixed; top: 14px; right: var(--gutter); z-index: 2;
   width: 44px; height: 44px; border-radius: 50%; font-size: 1.1rem; font-weight: 700; cursor: pointer;
@@ -175,8 +176,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: grid; grid-template-columns: minmax(240px, 340px) 1fr; gap: clamp(32px, 6vw, 96px); align-items: start;
 }
 .about__side { display: flex; flex-direction: column; gap: 24px; position: sticky; top: 96px; }
-.about__photo.avatar { --size: 100%; width: 100%; height: auto; aspect-ratio: 1; border-radius: var(--radius); }
-.about__photo .avatar__initials { font-size: clamp(4rem, 9vw, 6.5rem); }
 .about__facts { display: grid; gap: 14px; margin: 0; }
 .about__facts dt { font: 500 .75rem/1 var(--font-body); color: var(--muted); }
 .about__facts dd { margin: 4px 0 0; font-weight: 500; }
@@ -224,11 +223,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   }
 }
 
-/* Medium widths, including desktop at ~150–200% browser zoom: drop the "About me" label
-   so the centered bar and the right-hand buttons keep their room. */
+/* Medium widths, including desktop at ~150–200% browser zoom: tighten the right-hand
+   buttons so the centered bar keeps its room. */
 @media (max-width: 900px) {
-  .nav__about { padding: 4px; }
-  .nav__about-label { display: none; }
+  .nav__cta, .nav__about { padding: 0 14px; }
+  .nav__about { gap: 8px; }
   .nav__links a, .nav__links a:hover, .nav__links a.is-active { padding: 0 12px; }
 }
 
@@ -404,6 +403,23 @@ html.is-locked, html:has(.lightbox[open]) { overflow: hidden; }
 .project__body p { color: var(--muted); }
 .project__meta { font: 500 var(--fs-small)/1 var(--font-body); }
 .project__links { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
+
+/* "More projects": smaller tiles sharing one outlined grid, divided by hairlines. */
+.more { margin-top: 56px; display: grid; gap: 20px; }
+.more__title { font: 500 var(--fs-small)/1 var(--font-body); letter-spacing: 0; color: var(--muted); }
+.tiles {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+}
+.tile { display: flex; flex-direction: column; gap: 16px; padding: 28px; min-height: 340px; background: var(--surface); }
+.tile__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 500 var(--fs-small)/1 var(--font-body); color: var(--muted); }
+.tile__kind { padding: 5px 10px; border: 1px solid var(--pill-border); border-radius: 999px; color: var(--ink); }
+.tile__summary { color: var(--muted); font-size: .9375rem; }
+.tile__stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.tile__stack li { padding: 4px 10px; border: 1px solid var(--pill-border); border-radius: 999px; font-size: var(--fs-small); color: var(--muted); }
+.tile__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tile__foot h3 { font-size: 1.25rem; }
+.tile__status { flex: none; font-size: var(--fs-small); color: var(--muted); }
 
 /* Commit share on a project card: "47 / 68 commits" + bar (fills on scroll in motion.ts) */
 .commits { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font: 500 var(--fs-small)/1 var(--font-body); color: var(--muted); }
@@ -630,8 +646,6 @@ html.lenis { scroll-behavior: auto; } /* Lenis does the smoothing */
   .job__when { position: static; }
   .about__inner { grid-template-columns: 1fr; }
   .about__side { position: static; flex-direction: row; align-items: center; }
-  .about__photo.avatar { --size: 120px; width: 120px; flex: none; }
-  .about__photo .avatar__initials { font-size: 2.75rem; }
 }
 @media (max-width: 600px) {
   .about__side { flex-direction: column; align-items: flex-start; }
