@@ -22,15 +22,15 @@ if (canvas && !reducedMotion) {
   let dust: Dust[] = [];
   let running = false;
 
-  // Greens pulled from the accent token so the effect follows theme changes.
+  // Colors pulled from the --ripple token (blue on light, green on dark) so the effect follows theme changes.
   let palette: RGB[] = [];
   const readPalette = () => {
-    const hex = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+    const hex = getComputedStyle(document.documentElement).getPropertyValue('--ripple').trim();
     const n = parseInt(hex.replace('#', ''), 16);
-    const accent: RGB = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-    const tint = (by: number) => accent.map((v) => Math.round(v + (255 - v) * by)) as RGB;
-    palette = [accent, tint(0.35), tint(0.65)];
-    deep = accent.map((v) => Math.round(v * 0.72)) as RGB; // darker green for rings on light backgrounds
+    const base: RGB = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    const tint = (by: number) => base.map((v) => Math.round(v + (255 - v) * by)) as RGB;
+    palette = [base, tint(0.35), tint(0.65)];
+    deep = base.map((v) => Math.round(v * 0.72)) as RGB; // deeper shade for rings on light backgrounds
   };
   let deep: RGB = [0, 0, 0];
   const rgba = ([r, g, b]: RGB, a: number) => `rgba(${r},${g},${b},${a})`;

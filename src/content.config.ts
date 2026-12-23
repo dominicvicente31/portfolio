@@ -11,6 +11,7 @@ const projects = defineCollection({
     order: z.number(),
     featured: z.boolean().default(false),
     meta: z.string(),
+    kind: z.string().optional(), // tag on the smaller "More projects" tiles
     summary: z.string(),
     highlights: z.array(z.string()).default([]),
     stack: z.array(z.string()).default([]),

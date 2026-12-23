@@ -1,0 +1,32 @@
+---
+// Compact tile for the "More projects" grid: date and tag, summary, stack, title and link
+// (or an "In progress" note when the repo isn't public).
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { title, meta, kind, summary, stack, links } = Astro.props.project.data;
+const link = links[0];
+---
+
+<article class="tile">
+  <p class="tile__meta">
+    <span>{meta}</span>
+    {kind && <span class="tile__kind">{kind}</span>}
+  </p>
+  <p class="tile__summary">{summary}</p>
+  {stack.length > 0 && <ul class="tile__stack">{stack.map((s) => <li>{s}</li>)}</ul>}
+  <div class="tile__foot">
+    <h3>{title}</h3>
+    {
+      link ? (
+        <a class="btn btn--sm" href={link.href} target="_blank" rel="noopener" aria-label={`${link.label}: ${title}`}>
+          {link.label}
+        </a>
+      ) : (
+        <span class="tile__status">In progress</span>
+      )
+    }
+  </div>
+</article>

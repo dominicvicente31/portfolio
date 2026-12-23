@@ -2,15 +2,28 @@
 import { getCollection } from 'astro:content';
 import SectionHead from './SectionHead.astro';
 import ProjectCard from './ProjectCard.astro';
+import ProjectTile from './ProjectTile.astro';
 import GitHubActivity from './GitHubActivity.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((p) => p.data.featured);
+const more = projects.filter((p) => !p.data.featured);
 ---
 
 <section id="projects" class="section">
   <SectionHead title="Selected work" />
   <div class="projects">
-    {projects.map((project) => <ProjectCard project={project} />)}
+    {featured.map((project) => <ProjectCard project={project} />)}
   </div>
+  {
+    more.length > 0 && (
+      <div class="more reveal">
+        <h3 class="more__title">More projects</h3>
+        <div class="tiles">
+          {more.map((project) => <ProjectTile project={project} />)}
+        </div>
+      </div>
+    )
+  }
   <GitHubActivity />
 </section>

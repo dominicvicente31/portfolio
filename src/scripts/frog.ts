@@ -16,7 +16,7 @@ function init(frog: HTMLElement) {
   const W = frog.offsetWidth;
   const H = frog.offsetHeight;
 
-  const PERCHES = '.facts div, .resume__block, .project, .activity, .mail, .resume-preview__open';
+  const PERCHES = '.facts div, .resume__block, .project, .activity, .mail, .resume-preview__open, .tile';
   let perch: Element | null = null;
   let busy = false;
   let timer = 0;
@@ -107,16 +107,6 @@ function init(frog: HTMLElement) {
     frog.classList.remove('is-out');
     gsap.set(frog, { opacity: 0 });
   }
-
-  // Idle life while perched: blink now and then, sometimes puff the throat.
-  gsap
-    .timeline({ repeat: -1, repeatDelay: 2.2 })
-    .to('.frog__pupils', { scaleY: 0.1, duration: 0.08, transformOrigin: '50% 50%' })
-    .to('.frog__pupils', { scaleY: 1, duration: 0.12 });
-  gsap
-    .timeline({ repeat: -1, repeatDelay: 3.4, delay: 1.3 })
-    .to('.frog__throat', { opacity: 1, scale: 1.6, duration: 0.25, ease: 'sine.out', transformOrigin: '50% 50%' })
-    .to('.frog__throat', { opacity: 0, scale: 1, duration: 0.35, ease: 'sine.in' });
 
   async function step(forceHop = false) {
     if (busy || document.hidden) return schedule();
