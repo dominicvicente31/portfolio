@@ -21,6 +21,7 @@ npm run preview   # serve the built site
 | Colors, fonts, spacing | `src/styles/tokens.css` |
 | Animations | `src/scripts/motion.ts` |
 | Resume PDF | `public/Dominic-Vicente-Resume.pdf` (and `src/assets/resume.webp` preview) |
+| Boulder Climber live demo | `src/components/BoulderClimberDemo.astro`; the widget build lives in `public/boulder-climber/`. Refresh it with `npm run build:lib` in `climbingvisualiser/web`, then `npm run sync:climber` here. The model loads from Hugging Face |
 
 See [ROADMAP.md](ROADMAP.md) for the design plan and next steps.
 

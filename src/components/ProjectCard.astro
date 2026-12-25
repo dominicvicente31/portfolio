@@ -1,19 +1,29 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import RainforestScene from './RainforestScene.astro';
+import BoulderClimberDemo from './BoulderClimberDemo.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
 }
-const { title, order, featured, meta, summary, highlights, stack, links, commits } = Astro.props.project.data;
+const { title, order, featured, meta, summary, highlights, stack, links, commits, demo } = Astro.props.project.data;
 const share = commits ? Math.round((commits.mine / commits.total) * 100) : 0;
 ---
 
-<article class:list={['project', 'reveal', { 'project--featured': featured }]} data-tilt>
-  <div class="project__media" aria-hidden="true">
-    <!-- TODO(asset): swap for a screenshot or live demo of the project -->
-    <RainforestScene seed={order} />
-  </div>
+<!-- A live demo card skips the tilt: it would fight with dragging the 3D scene. -->
+<article class:list={['project', 'reveal', { 'project--featured': featured }]} data-tilt={demo ? undefined : ''}>
+  {
+    demo === 'boulder-climber' ? (
+      <div class="project__media project__media--demo" aria-label={`Live demo of ${title}`}>
+        <BoulderClimberDemo />
+      </div>
+    ) : (
+      <div class="project__media" aria-hidden="true">
+        <!-- TODO(asset): swap for a screenshot or live demo of the project -->
+        <RainforestScene seed={order} />
+      </div>
+    )
+  }
   <div class="project__body">
     <p class="project__meta">{meta}</p>
     <h3>{title}</h3>
