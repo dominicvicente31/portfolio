@@ -12,6 +12,7 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     meta: z.string(),
     kind: z.string().optional(), // tag on the smaller "More projects" tiles
+    demo: z.enum(['boulder-climber']).optional(), // live demo in the card's media slot instead of the illustration
     summary: z.string(),
     highlights: z.array(z.string()).default([]),
     stack: z.array(z.string()).default([]),
