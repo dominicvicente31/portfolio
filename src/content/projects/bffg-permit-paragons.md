@@ -11,5 +11,6 @@ highlights:
   - Handles more than 393,000 parcels in San Diego County.
 stack: [FastAPI, RAG, Claude API]
 links:
+  - { label: Live demo, href: "https://dominicvicente31.github.io/BFFG-SD-HACKS/", primary: true }
   - { label: GitHub, href: "https://github.com/BrandonGarate177/BFFG-SD-HACKS" }
 ---
