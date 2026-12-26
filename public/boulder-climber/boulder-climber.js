@@ -15958,13 +15958,13 @@ function Ai(i, t, e = !1) {
   const r = new pl(n, t);
   return e && (r.frustumCulled = !1), r;
 }
-const Ig = [16739179, 16755021, 5090295, 6937468], Ug = new L(0, 1, 0);
+const Ig = [16739179, 16755021, 5090295, 14317554], Ug = new L(0, 1, 0);
 class Ng {
   constructor(t) {
     Y(this, "group", new rn());
     Y(this, "cyl", new Wo(1, 1, 1, 14));
     Y(this, "sph", new Qs(1, 16, 12));
-    Y(this, "bodyMat", new Qi({ color: 16755021, roughness: 0.6 }));
+    Y(this, "bodyMat", new Qi({ color: 6937468, roughness: 0.6 }));
     Y(this, "skinMat", new Qi({ color: 16767144, roughness: 0.6 }));
     Y(this, "endMats", Ig.map((t) => new Qi({ color: t, roughness: 0.5 })));
     Y(this, "bones", []);
@@ -16093,7 +16093,7 @@ const Gs = Rt.k, Tl = 25e3, $o = {
   rockFloor: 0.08,
   light: [0.5, 0.8, 0.35],
   rockLift: 4e-3,
-  climberColor: "#ffa94d",
+  climberColor: "#69db7c",
   climberSize: 0.01,
   climberCount: 800,
   groundColor: "#59606b",
@@ -16106,14 +16106,14 @@ const Gs = Rt.k, Tl = 25e3, $o = {
   holdDotsMax: 20,
   holdDotsMin: 2,
   holdSpread: 0.035,
-  reachColor: "#ffa94d",
+  reachColor: "#69db7c",
   reachChosenColor: "#ffe066",
   reachSize: 0.013,
   reachRingDots: 8,
   reachChosenDots: 14,
   reachRadius: 0.036,
   burstDots: 200,
-  burstColor: "#ffa94d",
+  burstColor: "#69db7c",
   burstAltColor: "#f4f8fc",
   burstSize: 0.018,
   maxPoints: Tl
